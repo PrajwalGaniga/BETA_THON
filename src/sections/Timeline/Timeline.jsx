@@ -78,36 +78,44 @@ const SCORING_SYSTEM = {
   ],
 };
 
+const HACKATHON_START = new Date('2026-12-07T09:30:00');
+const HACKATHON_END = new Date('2026-12-07T15:30:00');
+
 const Timeline = () => {
   const [isFullScreen, setIsFullScreen] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(null);
-  const [timerStatus, setTimerStatus] = useState('running');
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 6, minutes: 0, seconds: 0 });
+  const [timerStatus, setTimerStatus] = useState('standby');
 
-  const calculateTimeLeft = () => {
-    const targetDate = new Date('2026-12-07T15:30:00');
+  const computeTimerState = () => {
     const now = new Date();
-    const difference = targetDate - now;
-
-    if (difference > 0) {
+    if (now < HACKATHON_START) {
       return {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
+        status: 'standby',
+        time: { days: 0, hours: 6, minutes: 0, seconds: 0 },
       };
     }
-    return null;
+
+    const difference = HACKATHON_END - now;
+    if (difference > 0) {
+      return {
+        status: 'running',
+        time: {
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+          minutes: Math.floor((difference / 1000 / 60) % 60),
+          seconds: Math.floor((difference / 1000) % 60),
+        },
+      };
+    }
+
+    return { status: 'ended', time: null };
   };
 
   useEffect(() => {
     const update = () => {
-      const next = calculateTimeLeft();
-      if (next) {
-        setTimeLeft(next);
-      } else {
-        setTimeLeft(null);
-        setTimerStatus('ended');
-      }
+      const next = computeTimerState();
+      setTimerStatus(next.status);
+      setTimeLeft(next.time);
     };
     update();
     const timer = setInterval(update, 1000);
@@ -158,25 +166,29 @@ const Timeline = () => {
           <h2 className={styles.arenaTitle}>SHADOW ARENA</h2>
           <p className={styles.arenaSubtitle}>YOUR MISSION. YOUR RULES. YOUR BATTLE.</p>
 
-          {/* LIVE DEADLINE BAR (Preserved Timer + Focus Mode) */}
+          {/* LIVE DEADLINE BAR (Frozen at 6H until Dec 7, 9:30 AM) */}
           <div className={styles.timerBar}>
             <div className={styles.timerMeta}>
-              <span className={styles.liveDot}></span>
-              <span className={styles.timerLabel}>ROUND 1 DEADLINE</span>
+              <span className={`${styles.liveDot} ${timerStatus === 'standby' ? styles.standbyDot : ''}`}></span>
+              <span className={styles.timerLabel}>
+                {timerStatus === 'standby' ? '6-HR HACKATHON' : 'ROUND 1 DEADLINE'}
+              </span>
             </div>
 
-            {timerStatus === 'running' && timeLeft ? (
+            {timerStatus !== 'ended' && timeLeft ? (
               <div className={styles.miniClock}>
-                <TimeUnit val={timeLeft.days} label="D" />
+                <TimeUnit val={timeLeft.hours} label="HRS" />
                 <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.hours} label="H" />
+                <TimeUnit val={timeLeft.minutes} label="MIN" />
                 <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.minutes} label="M" />
-                <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.seconds} label="S" />
+                <TimeUnit val={timeLeft.seconds} label="SEC" />
               </div>
             ) : (
               <span className={styles.timeUpMini}>TIME UP</span>
+            )}
+
+            {timerStatus === 'standby' && (
+              <span className={styles.standbyNote}>STARTS AT 9:30 AM • DEC 7</span>
             )}
 
             <button
@@ -379,13 +391,13 @@ const Timeline = () => {
             <div className={styles.fsContent}>
               <div className={styles.fsHeader}>
                 <span className={styles.fsTitle}>BETATHON 2026</span>
-                <span className={styles.fsSubtitle}>ROUND 1 ENDS IN</span>
+                <span className={styles.fsSubtitle}>
+                  {timerStatus === 'standby' ? 'STARTS AT 9:30 AM • DEC 7' : 'ROUND 1 ENDS IN'}
+                </span>
               </div>
 
-              {timerStatus === 'running' && timeLeft ? (
+              {timerStatus !== 'ended' && timeLeft ? (
                 <div className={styles.fsClock}>
-                  <FSTimeUnit val={timeLeft.days} label="DAYS" />
-                  <span className={styles.fsColon}>:</span>
                   <FSTimeUnit val={timeLeft.hours} label="HOURS" />
                   <span className={styles.fsColon}>:</span>
                   <FSTimeUnit val={timeLeft.minutes} label="MINUTES" />

@@ -187,6 +187,22 @@
   box-shadow: 0 0 8px rgba(239, 51, 64, 0.7);
 }
 
+.standbyDot {
+  background: #bfc3cc;
+  box-shadow: none;
+}
+
+.standbyNote {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #9298a5;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(191, 195, 204, 0.08);
+  border: 1px solid rgba(191, 195, 204, 0.14);
+}
+
 .timerLabel {
   font-size: 0.72rem;
   font-weight: 700;

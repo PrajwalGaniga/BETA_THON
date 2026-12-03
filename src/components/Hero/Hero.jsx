@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Calendar, MapPin,
-  Target, Clock, Users, Trophy, ChevronDown
+  Target, Clock, Users, Trophy, ChevronDown, ArrowRight
 } from 'lucide-react';
 import styles from './Hero.module.css';
 
@@ -225,6 +225,18 @@ const Hero = () => {
               <span className={styles.dockLabel}>{item.label}</span>
             </button>
           ))}
+
+          <div className={styles.verticalDivider}></div>
+
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSef0XFK7RAMoBZ89-3Q3XcGMVpZety9CXkZ_-HFMPnCxUEz7w/viewform?usp=publish-editor"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.registerBtn}
+          >
+            <span>REGISTER</span>
+            <ArrowRight size={16} />
+          </a>
         </div>
       </motion.div>
 

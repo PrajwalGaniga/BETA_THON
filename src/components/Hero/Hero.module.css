@@ -281,6 +281,38 @@
   color: #e4e4e7;
 }
 
+.verticalDivider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 6px;
+}
+
+.registerBtn {
+  background: #ffffff;
+  color: #050505;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.registerBtn:hover {
+  background: #ef3340;
+  color: #ffffff;
+  transform: scale(1.04);
+  box-shadow: 0 10px 22px -6px rgba(239, 51, 64, 0.55);
+}
+
 .scrollIndicator {
   position: absolute;
   bottom: 10px;
@@ -369,4 +401,6 @@
   }
   .dockItem { width: auto; height: auto; }
   .dockLabel { display: none; }
+  .verticalDivider { margin: 0 2px; height: 28px; }
+  .registerBtn { padding: 9px 14px; font-size: 0.72rem; }
 }

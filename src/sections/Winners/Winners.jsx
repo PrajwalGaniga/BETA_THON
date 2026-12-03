@@ -19,64 +19,32 @@ const playSound = (type) => {
 
 const Winners = () => {
   // --- CONTROLS ---
-  const REVEAL_TOP_4 = true;       
-  const REVEAL_PODIUM = true;      
+  const REVEAL_TOP_4 = false;
+  const REVEAL_PODIUM = false;
 
   // --- STATE ---
-  const [podiumStep, setPodiumStep] = useState(0); 
+  const [podiumStep, setPodiumStep] = useState(0);
   const [countDown, setCountDown] = useState(5);
-  const [readyText, setReadyText] = useState(""); 
-  
+  const [readyText] = useState('');
+
   const winnerAudioRef = useRef(null);
 
   useEffect(() => {
     winnerAudioRef.current = new Audio('/winners.mp3');
-    winnerAudioRef.current.volume = 1.0; 
+    winnerAudioRef.current.volume = 1.0;
   }, []);
 
-  // --- DATA ---
+  // --- DATA (Pending Event Day: Mon, Dec 7, 2026) ---
   const finalists = {
-    poolA: [
-      { 
-        id: 1, 
-        name: "Apex team", 
-        dept: "CSE", 
-        members: ["Kushil bangera", "Mazum", "Tejas", "Pramod"], 
-        logo: "/team-logo/apex.jpeg" 
-      },
-            { 
-        id: 5, 
-        name: "Sloutions", 
-        dept: "AIDS", 
-        members: ["M.Prajwal", "K Mohammed Mudassir", "Hithesh", "Dhyan"], 
-        logo: "/team-logo/sloution.jpeg" 
-      },
-    ],
-    poolB: [
-      
-      { 
-        id: 6, 
-        name: "Vibe Coders", 
-        dept: "ISE", 
-        members: ["Nishan", "Shriharsha", "Rohit", "Mukta Ramadas Bhat"], 
-        logo: "/team-logo/vibeCoder.jpeg" 
-      },
-      { 
-        id: 8, 
-        name: "DHAMAKA", 
-        dept: "CSE", 
-        members: ["Abhishek Shrivastav", "Manish G Suvarna", "Dhanya M Kotian", "KJ Harshini"], 
-        logo: "/team-logo/DHARA.png" 
-      },
-    ]
+    poolA: [{ id: 'a1' }, { id: 'a2' }],
+    poolB: [{ id: 'b1' }, { id: 'b2' }],
   };
 
   const winners = {
-    first : { name: "Sloutions", score: 89, logo: "/team-logo/spidey.jpg", members: "M.Prajwal,K Mohammed Mudassir, Hithesh, Dhyan", dept: "AIDS" },
-    
-    second: { name: "Vibe Coders", score: 96, logo: "/team-logo/vibeCoder.jpeg", members: "Nishan, Shriharsha, Rohit, Mukta Ramadas Bhat", dept: "ISE" },
-    third: { name: "DHAMAKA", score: 98, logo: "/team-logo/DHARA.png", members: "Abhishek Shrivastav, Manish G Suvarna,Dhanya M Kotian, KJ Harshini", dept: "CSE" },
-    fourth: { name: "Apex team", score: 85, logo: "/team-logo/apex.jpeg", members: "", dept: "SU" }
+    first: { name: 'TBD', score: 0, logo: '', members: '', dept: '' },
+    second: { name: 'TBD', score: 0, logo: '', members: '', dept: '' },
+    third: { name: 'TBD', score: 0, logo: '', members: '', dept: '' },
+    fourth: { name: 'TBD', score: 0, logo: '', members: '', dept: '' },
   };
 
   // --- LOGIC ---
@@ -89,7 +57,6 @@ const Winners = () => {
 
     setTimeout(() => {
       setPodiumStep(5); // Text
-      triggerReadySequence();
     }, 12000);
 
     setTimeout(() => {
@@ -125,22 +92,28 @@ const Winners = () => {
   };
 
   return (
-    <section className={styles.wrapper}>
+    <section id="winners" className={styles.wrapper}>
       <div className={styles.animatedBg}></div>
 
       {/* --- PHASE 1 --- */}
       <div className={styles.container}>
         <div className={styles.headerBox}>
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className={styles.tag}>PHASE 01</motion.div>
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className={styles.tag}>
+            RESULTS // EVENT DAY
+          </motion.div>
           <StaggeredTitle text="THE ELITE FINALISTS" />
-          <p className={styles.subText}>{REVEAL_TOP_4 ? "The top 2 teams from each pool." : "Calculating Jury Scores... Decrypting..."}</p>
+          <p className={styles.subText}>
+            {REVEAL_TOP_4
+              ? 'The top 2 teams from each pool.'
+              : 'Pending Event Day • Jury Decryption Unlocks Mon, Dec 7, 2026'}
+          </p>
         </div>
 
         <div className={styles.poolSplit}>
           <div className={styles.poolColumn}>
             <div className={styles.poolHeader}><Users size={18} /> POOL A CHAMPIONS</div>
             <div className={styles.cardStack}>
-              {finalists.poolA.map((team, i) => <FinalistCard key={i} team={team} isRevealed={REVEAL_TOP_4} delay={i * 0.1} />)}
+              {finalists.poolA.map((team, i) => <FinalistCard key={team.id} team={team} isRevealed={REVEAL_TOP_4} delay={i * 0.1} />)}
             </div>
           </div>
           <div className={styles.vsDivider}>
@@ -149,23 +122,50 @@ const Winners = () => {
           <div className={styles.poolColumn}>
             <div className={styles.poolHeader}><ShieldCheck size={18} /> POOL B CHAMPIONS</div>
             <div className={styles.cardStack}>
-              {finalists.poolB.map((team, i) => <FinalistCard key={i} team={team} isRevealed={REVEAL_TOP_4} delay={0.2 + (i * 0.1)} />)}
+              {finalists.poolB.map((team, i) => <FinalistCard key={team.id} team={team} isRevealed={REVEAL_TOP_4} delay={0.2 + (i * 0.1)} />)}
             </div>
           </div>
         </div>
       </div>
 
-      {/* --- PHASE 2 --- */}
+      {/* --- PHASE 2: THE REAL BETA --- */}
       <div className={styles.container}>
         <div className={styles.headerBoxAlpha}>
-          <StaggeredTitle text="THE REAL ALPHA" isAlpha={true} />
+          <span className={styles.betaKicker}>CHAMPIONSHIP CORONATION // BETATHON 2026</span>
+          <StaggeredTitle text="THE REAL BETA" isAlpha={true} />
         </div>
 
         {!REVEAL_PODIUM ? (
-          <div className={styles.lockedPodium}>
-             <div className={styles.scanner}></div>
-             <h3>AWAITING GRAND JURY VERDICT</h3>
-          </div>
+          <motion.div
+            className={styles.lockedPodium}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className={styles.squadBackdrop}>
+              <img
+                src="/winners-squad.png"
+                alt="Betathon Shadow Champions"
+                className={styles.squadImg}
+              />
+              <div className={styles.squadFade}></div>
+            </div>
+
+            <div className={styles.scanner}></div>
+
+            <div className={styles.verdictContent}>
+              <div className={styles.verdictBadge}>
+                <Lock size={15} />
+                <span>FINAL STANDINGS SEALED</span>
+              </div>
+              <h3>AWAITING GRAND JURY VERDICT</h3>
+              <p>
+                The ultimate champions will be crowned live on{' '}
+                <strong>Monday, 7 December 2026</strong>.
+              </p>
+            </div>
+          </motion.div>
         ) : (
           <div className={styles.podiumArena}>
             <div className={styles.lowerTierRow}>

@@ -3,658 +3,297 @@
   font-family: 'Outfit', sans-serif;
   overflow: hidden;
   position: relative;
-  min-height: 100vh;
+  padding-bottom: 100px;
 }
 
-.fixedBackground {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.4;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* --- THANOS SNAP SECTION --- */
-.prologueWrapper {
-  position: relative;
-  z-index: 10;
-  padding-bottom: 50px;
-  background: #f8fafc; /* Keep bg solid so it covers content below */
-}
-
-.thanosContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 100px;
-  position: relative;
-  z-index: 50;
-  height: 300px; /* Fixed height to prevent layout shift */
-}
-
-.snapInstruction {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #ef4444;
-  margin-bottom: 15px;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  animation: pulse 2s infinite;
-}
-
-.gauntletBtn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.2s;
-}
-
-.gauntletBtn:hover {
-  transform: scale(1.05);
-}
-
-/* INCREASED SIZE AS REQUESTED */
-.gauntletImg {
-  width: 280px; 
-  height: auto;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
-}
-
-.whiteFlash {
-  position: fixed;
-  inset: 0;
-  background: white;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-/* --- PROLOGUE TEXT --- */
-.prologueContainer {
-  padding: 100px 20px 0;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.storyLine {
-  display: flex;
-  flex-direction: column;
-  gap: 60px;
-}
-
-.storyBlock, .storyBlockRight {
-  background: white;
-  padding: 30px;
-  border-radius: 20px;
-  border-left: 5px solid #2563eb;
-  box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
-  max-width: 500px;
-}
-
-.storyBlockRight { align-self: flex-end; border-left: none; border-right: 5px solid #ef4444; text-align: right; }
-.chapterLabel { font-size: 0.75rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; display: block; }
-.storyBlock h2, .storyBlockRight h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; color: #1e293b; margin-bottom: 10px; }
-.storyBlock p, .storyBlockRight p { color: #64748b; font-size: 1.1rem; line-height: 1.6; }
-
-.storyCenter { text-align: center; margin-top: 40px; }
-.glitchTitle { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; font-weight: 900; color: #1e293b; letter-spacing: -2px; }
-.glitchSub { color: #ef4444; font-family: monospace; font-size: 1.2rem; background: rgba(239, 68, 68, 0.1); display: inline-block; padding: 5px 15px; }
-
-/* --- THE NEW WORLD (RENAISSANCE) --- */
-.newWorldContent {
-  position: relative;
-  z-index: 20;
-}
-
-/* 1. THEME REVEAL - DARK STYLE (Matches uploaded image) */
-.revealContainer {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0f172a; /* Dark Navy Background */
-  color: white;
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 50px 20px;
-}
-
-/* Subtle circle outline behind text */
-.revealContainer::before {
+/* Deep Black -> Charcoal -> Soft Grey -> White continuous bridge from Hero */
+.missionWrapper::before {
   content: '';
   position: absolute;
-  width: 600px;
-  height: 600px;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(200px, 24vh, 280px);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 72%),
+    linear-gradient(
+      to bottom,
+      #050505 0%,
+      #141518 20%,
+      #2c2e35 42%,
+      #646873 65%,
+      #cbd5e1 85%,
+      #f8fafc 100%
+    );
+  pointer-events: none;
+  z-index: 1;
 }
 
-.revealContent { position: relative; z-index: 10; max-width: 1000px; }
-
-.themeTag { 
-  display: block; 
-  font-size: 0.8rem; 
-  color: #94a3b8; 
-  margin-bottom: 20px; 
-  letter-spacing: 4px; 
-  text-transform: uppercase;
+/* Soft bottom transition into Timeline */
+.missionWrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(80px, 11vh, 130px);
+  background:
+    radial-gradient(ellipse 65% 80% at 50% 100%, rgba(15, 23, 42, 0.045) 0%, transparent 70%),
+    linear-gradient(to top, #eef2f6 0%, rgba(248, 250, 252, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
-.themeTitle {
+.topWaveDivider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 9vh, 110px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.45;
+}
+
+.fixedBackground {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, black 32%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, black 32%, black 90%, transparent 100%);
+}
+
+.missionContainer {
+  position: relative;
+  z-index: 10;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(190px, 23vh, 250px) 20px 0;
+  text-align: center;
+}
+
+/* --- COMPACT B&W GLITCH BRIEFING --- */
+.glitchBriefing {
+  margin-bottom: 48px;
+}
+
+.transmissionTag {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #52525b;
+  margin-bottom: 14px;
+}
+
+.glitchHeadline {
+  position: relative;
+  display: inline-block;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  line-height: 0.9;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-weight: 900;
+  color: #09090b;
+  letter-spacing: -1.5px;
+  margin: 0 0 14px;
+  line-height: 1.05;
+}
+
+.glitchHeadline::before,
+.glitchHeadline::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glitchHeadline::before {
+  color: #52525b;
+  animation: glitchSliceTop 3.2s infinite linear alternate-reverse;
+}
+
+.glitchHeadline::after {
+  color: #18181b;
+  animation: glitchSliceBottom 2.6s infinite linear alternate-reverse;
+}
+
+.glitchCopy {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #3f3f46;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* --- SPINNING SHURIKEN SEAL --- */
+.sealStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: #09090b;
+  color: #fafafa;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(9, 9, 11, 0.35);
+}
+
+.lockedTitle {
+  position: relative;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
   font-weight: 800;
-  margin-bottom: 40px;
+  color: #18181b;
+  letter-spacing: 1px;
+  margin: 0 0 28px;
 }
 
-.goldText { 
-  color: #fbbf24; /* Amber Gold */
-  text-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
-}
-
-.sanskritBox { 
-  border-top: 1px solid rgba(255,255,255,0.1); 
-  padding-top: 30px; 
-  display: inline-block; 
-  margin-top: 20px;
-}
-.sanskritBox p { font-size: 1.5rem; margin-bottom: 5px; color: #cbd5e1; }
-.sanskritBox small { color: #64748b; font-style: italic; font-size: 0.9rem; }
-
-/* 2. DIAGNOSTICS GRID */
-.gridContainer { max-width: 1280px; margin: 100px auto; padding: 0 20px; }
-.gridHeader { text-align: center; margin-bottom: 60px; }
-.gridHeader h3 { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; color: #1e293b; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-
-.card {
-  background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 30px;
-  position: relative; overflow: hidden; height: 300px; display: flex; flex-direction: column; 
-  transition: all 0.3s;
+.shurikenTrigger {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border: none;
+  background: transparent;
   cursor: pointer;
-}
-.card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); border-color: #22c55e; }
-.cardActive { background: #f0fdf4; border-color: #22c55e; }
-
-/* UX HINT - Shows by default, hides on hover */
-.uxHint {
-  position: absolute;
-  top: 15px; right: 15px;
-  font-size: 0.65rem; font-weight: 700; color: #94a3b8;
-  display: flex; align-items: center; gap: 5px;
-  border: 1px solid #f1f5f9; padding: 4px 8px; border-radius: 20px;
-  transition: opacity 0.3s;
-}
-.card:hover .uxHint { opacity: 0; }
-
-.cardHeader { display: flex; justify-content: space-between; margin-bottom: 20px; margin-top: 15px; }
-.errorCode { font-family: monospace; background: #f1f5f9; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; color: #64748b; }
-.iconDanger { color: #ef4444; background: #fee2e2; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
-.iconSuccess { color: #22c55e; background: #dcfce7; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
-
-.cardContent { flex: 1; }
-.errorContent h4 { color: #ef4444; font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; }
-.patchContent h4 { color: #22c55e; font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; }
-.patchContent h3 { color: #15803d; font-family: 'Space Grotesk', sans-serif; line-height: 1.2; font-size: 1.4rem; }
-
-/* 3. HULK SECTION */
-.hulkSection {
-  max-width: 1200px; margin: 0 auto 100px; background: #1e293b; border-radius: 40px; 
-  padding: 60px; color: white; position: relative; overflow: visible; margin-top: 100px;
-}
-.hulkContent { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
-.hulkText { flex: 1; z-index: 10; }
-.hulkText h2 { font-size: 1rem; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; }
-.hulkText h1 { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; line-height: 1; margin-bottom: 20px; }
-.downloadBtn {
-  background: #22c55e; color: #052e16; text-decoration: none; display: inline-flex;
-  align-items: center; gap: 15px; padding: 15px 30px; border-radius: 20px; transition: transform 0.2s;
-}
-.downloadBtn:hover { transform: scale(1.05); background: #4ade80; }
-.hulkImg { width: 120%; max-width: 500px; transform: scale(1.3) translateY(-10%); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
-
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-
-@media (max-width: 900px) {
-  .storyLine { gap: 40px; }
-  .glitchTitle { font-size: 2.5rem; }
-  .themeTitle { font-size: 2.5rem; }
-  .hulkContent { flex-direction: column; text-align: center; }
-  .hulkImg { margin-top: -50px; width: 100%; }
-}
-
-.missionWrapper {
-  background: #f8fafc;
-  font-family: 'Outfit', sans-serif;
-  overflow: hidden;
-  position: relative;
-  min-height: 100vh;
-}
-
-.fixedBackground {
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.4;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* --- THANOS SNAP LOGIC --- */
-.prologueWrapper {
-  position: relative;
-  z-index: 10;
-  padding-bottom: 50px;
-  background: #f8fafc;
-}
-
-.thanosContainer {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 100px;
-  position: relative;
-  z-index: 50;
-  height: 300px;
+  margin-bottom: 26px;
+  padding: 0;
 }
 
-.snapInstruction {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #ef4444;
-  margin-bottom: 15px;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  animation: pulse 2s infinite;
-}
-
-.gauntletBtn {
-  background: none; border: none; cursor: pointer; padding: 0;
-  transition: transform 0.2s;
-}
-.gauntletBtn:hover { transform: scale(1.05); }
-
-.gauntletImg {
-  width: 280px; height: auto;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
-}
-
-.whiteFlash {
-  position: fixed; inset: 0; background: white; z-index: 9999; pointer-events: none;
-}
-
-/* --- PROLOGUE TEXT --- */
-.prologueContainer {
-  padding: 100px 20px 0; max-width: 900px; margin: 0 auto;
-}
-.storyLine { display: flex; flex-direction: column; gap: 60px; }
-
-.storyBlock, .storyBlockRight {
-  background: white; padding: 30px; border-radius: 20px;
-  border-left: 5px solid #2563eb;
-  box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
-  max-width: 500px;
-}
-.storyBlockRight { align-self: flex-end; border-left: none; border-right: 5px solid #ef4444; text-align: right; }
-.chapterLabel { font-size: 0.75rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; display: block; }
-.storyBlock h2, .storyBlockRight h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; color: #1e293b; margin-bottom: 10px; }
-.storyBlock p, .storyBlockRight p { color: #64748b; font-size: 1.1rem; line-height: 1.6; }
-
-.storyCenter { text-align: center; margin-top: 40px; }
-.glitchTitle { font-family: 'Space Grotesk', sans-serif; font-size: 3.5rem; font-weight: 900; color: #1e293b; letter-spacing: -2px; }
-.glitchSub { color: #ef4444; font-family: monospace; font-size: 1.2rem; background: rgba(239, 68, 68, 0.1); display: inline-block; padding: 5px 15px; }
-
-/* --- THE NEW WORLD --- */
-.newWorldContent { position: relative; z-index: 20; }
-
-/* 1. THEME REVEAL */
-.revealContainer {
-  min-height: 70vh; display: flex; align-items: center; justify-content: center;
-  background: #0f172a; color: white; position: relative; overflow: hidden;
-  text-align: center; padding: 50px 20px;
-}
-.revealContainer::before {
-  content: ''; position: absolute; width: 600px; height: 600px;
-  border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 50%;
-  top: 50%; left: 50%; transform: translate(-50%, -50%);
-}
-.revealContent { position: relative; z-index: 10; max-width: 1000px; }
-.themeTag { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 20px; letter-spacing: 4px; text-transform: uppercase; }
-.themeTitle {
-  font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.9; font-weight: 800;
-}
-.goldText { color: #fbbf24; text-shadow: 0 0 40px rgba(251, 191, 36, 0.3); }
-
-/* 2. MISSION LEVELS GRID */
-.gridContainer { max-width: 1280px; margin: 100px auto; padding: 0 20px; }
-.gridHeader { text-align: center; margin-bottom: 60px; }
-.gridHeader h3 { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; color: #1e293b; }
-
-.levelGrid {
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-  gap: 30px;
-}
-
-.levelCard {
-  background: white; border: 1px solid #e2e8f0; border-radius: 24px; padding: 30px;
-  position: relative; overflow: hidden; min-height: 320px; 
-  display: flex; flex-direction: column; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
-}
-
-.levelCard:hover {
-  transform: translateY(-10px);
-  border-color: var(--accent-color);
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
-}
-
-/* UX HINT */
-.uxHint {
-  position: absolute; top: 20px; right: 20px;
-  font-size: 0.65rem; font-weight: 700; color: #94a3b8;
-  display: flex; align-items: center; gap: 5px;
-  background: #f1f5f9; padding: 4px 10px; border-radius: 20px;
-  transition: opacity 0.3s;
-}
-.levelCard:hover .uxHint { opacity: 0; }
-
-.levelHeader {
-  display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
-}
-
-.levelBadge {
-  color: white; padding: 6px 12px; border-radius: 8px;
-  font-weight: 800; font-size: 0.8rem; letter-spacing: 1px;
-}
-
-.iconBox {
-  background: #f8fafc; padding: 10px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-
-.cardBody h2 {
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin: 0; line-height: 1;
-  color: #1e293b;
-}
-.cardBody h4 {
-  font-size: 1rem; color: #64748b; font-weight: 500; margin-top: 5px; margin-bottom: 20px;
-}
-
-.expandedContent p {
-  color: #475569; line-height: 1.6; font-size: 1rem;
-}
-
-.techStack {
-  margin-top: 20px; display: flex; align-items: center; gap: 8px;
-  font-weight: 700; color: #1e293b; font-size: 0.8rem;
-  background: #f1f5f9; padding: 10px; border-radius: 8px;
-}
-
-.previewContent {
-  color: #cbd5e1; font-family: monospace; font-size: 0.9rem;
-}
-
-/* 3. HULK SECTION */
-.hulkSection {
-  max-width: 1200px; margin: 0 auto 100px; background: #1e293b; border-radius: 40px; 
-  padding: 60px; color: white; position: relative; overflow: visible; margin-top: 100px;
-}
-.hulkContent { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
-.hulkText { flex: 1; z-index: 10; }
-.hulkText h2 { font-size: 1rem; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; }
-.hulkText h1 { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; line-height: 1; margin-bottom: 20px; }
-.hulkText p { color: #cbd5e1; line-height: 1.6; margin-bottom: 40px; }
-.downloadBtn {
-  background: #22c55e; color: #052e16; text-decoration: none; display: inline-flex;
-  align-items: center; gap: 15px; padding: 15px 30px; border-radius: 20px; transition: transform 0.2s;
-}
-.downloadBtn:hover { transform: scale(1.05); background: #4ade80; }
-.btnMain { display: block; font-weight: 800; font-size: 1.1rem; }
-.btnSub { display: block; font-size: 0.8rem; opacity: 0.8; }
-.hulkImg { width: 120%; max-width: 500px; transform: scale(1.3) translateY(-10%); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
-
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-
-@media (max-width: 900px) {
-  .storyLine { gap: 40px; }
-  .glitchTitle { font-size: 2.5rem; }
-  .themeTitle { font-size: 2.5rem; }
-  .hulkContent { flex-direction: column; text-align: center; }
-  .hulkImg { margin-top: -50px; width: 100%; }
-}
-.missionWrapper {
-  background: #f8fafc;
-  font-family: 'Outfit', sans-serif;
-  overflow: hidden;
-  position: relative;
-  min-height: 100vh;
-}
-
-.fixedBackground {
+.sealRingOuter {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.4;
-  pointer-events: none;
-  z-index: 0;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(9, 9, 11, 0.28);
+  animation: slowSpinReverse 26s linear infinite;
 }
 
-/* --- THANOS SNAP LOGIC --- */
-.prologueWrapper {
+.sealRingInner {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(9, 9, 11, 0.16);
+}
+
+.shurikenAura {
+  position: absolute;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(9, 9, 11, 0.16) 0%, transparent 72%);
+  filter: blur(16px);
+}
+
+.shurikenImg {
   position: relative;
-  z-index: 10;
-  padding-bottom: 50px;
-  background: #f8fafc;
+  z-index: 2;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.28));
 }
 
-.thanosContainer {
-  display: flex;
-  flex-direction: column;
+.revealMetaLine {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 100px;
-  position: relative;
-  z-index: 50;
-  height: 300px;
-}
-
-.snapInstruction {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #ef4444;
-  margin-bottom: 15px;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
   gap: 8px;
-  animation: pulse 2s infinite;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #09090b;
+  color: #f4f4f5;
+  font-size: 0.82rem;
+  letter-spacing: 0.8px;
+  box-shadow: 0 14px 30px -10px rgba(9, 9, 11, 0.35);
 }
 
-.gauntletBtn {
-  background: none; border: none; cursor: pointer; padding: 0;
-  transition: transform 0.2s;
-}
-.gauntletBtn:hover { transform: scale(1.05); }
-
-.gauntletImg {
-  width: 280px; height: auto;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+@keyframes slowSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
-.whiteFlash {
-  position: fixed; inset: 0; background: white; z-index: 9999; pointer-events: none;
+@keyframes glitchSliceTop {
+  0%, 88%, 100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
+  90% {
+    clip-path: inset(12% 0 58% 0);
+    transform: translate(-4px, -1px);
+  }
+  93% {
+    clip-path: inset(40% 0 32% 0);
+    transform: translate(4px, 1px);
+  }
+  96% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translate(-2px, 0);
+  }
 }
 
-/* --- PROLOGUE TEXT --- */
-.prologueContainer {
-  padding: 100px 20px 0; max-width: 900px; margin: 0 auto;
-}
-.storyLine { display: flex; flex-direction: column; gap: 60px; }
-
-.storyBlock, .storyBlockRight {
-  background: white; padding: 30px; border-radius: 20px;
-  border-left: 5px solid #2563eb;
-  box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
-  max-width: 500px;
-}
-.storyBlockRight { align-self: flex-end; border-left: none; border-right: 5px solid #ef4444; text-align: right; }
-.chapterLabel { font-size: 0.75rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; display: block; }
-.storyBlock h2, .storyBlockRight h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; color: #1e293b; margin-bottom: 10px; }
-.storyBlock p, .storyBlockRight p { color: #64748b; font-size: 1.1rem; line-height: 1.6; }
-
-.storyCenter { text-align: center; margin-top: 40px; }
-.glitchTitle { font-family: 'Space Grotesk', sans-serif; font-size: 3.5rem; font-weight: 900; color: #1e293b; letter-spacing: -2px; }
-.glitchSub { color: #ef4444; font-family: monospace; font-size: 1.2rem; background: rgba(239, 68, 68, 0.1); display: inline-block; padding: 5px 15px; }
-
-/* --- THE NEW WORLD --- */
-.newWorldContent { position: relative; z-index: 20; }
-
-/* 1. THEME REVEAL */
-.revealContainer {
-  min-height: 70vh; display: flex; align-items: center; justify-content: center;
-  background: #0f172a; color: white; position: relative; overflow: hidden;
-  text-align: center; padding: 50px 20px;
-}
-.revealContainer::before {
-  content: ''; position: absolute; width: 600px; height: 600px;
-  border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 50%;
-  top: 50%; left: 50%; transform: translate(-50%, -50%);
-}
-.revealContent { position: relative; z-index: 10; max-width: 1000px; }
-.themeTag { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 20px; letter-spacing: 4px; text-transform: uppercase; }
-.themeTitle {
-  font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 0.9; font-weight: 800;
-}
-.goldText { color: #fbbf24; text-shadow: 0 0 40px rgba(251, 191, 36, 0.3); }
-
-/* 2. MISSION LEVELS GRID */
-.gridContainer { max-width: 1280px; margin: 100px auto; padding: 0 20px; }
-.gridHeader { text-align: center; margin-bottom: 60px; }
-.gridHeader h3 { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; color: #1e293b; }
-
-.levelGrid {
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-  gap: 30px;
+@keyframes glitchSliceBottom {
+  0%, 84%, 100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+  }
+  86% {
+    clip-path: inset(62% 0 14% 0);
+    transform: translate(4px, 1px);
+  }
+  91% {
+    clip-path: inset(25% 0 50% 0);
+    transform: translate(-3px, -1px);
+  }
+  95% {
+    clip-path: inset(75% 0 6% 0);
+    transform: translate(2px, 0);
+  }
 }
 
-.levelCard {
-  background: white; border: 1px solid #e2e8f0; border-radius: 24px; padding: 30px;
-  position: relative; overflow: hidden; min-height: 320px; 
-  display: flex; flex-direction: column; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
-}
-
-.levelCard:hover {
-  transform: translateY(-10px);
-  border-color: var(--accent-color);
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
-}
-
-/* UX HINT */
-.uxHint {
-  position: absolute; top: 20px; right: 20px;
-  font-size: 0.65rem; font-weight: 700; color: #94a3b8;
-  display: flex; align-items: center; gap: 5px;
-  background: #f1f5f9; padding: 4px 10px; border-radius: 20px;
-  transition: opacity 0.3s;
-}
-.levelCard:hover .uxHint { opacity: 0; }
-
-.levelHeader {
-  display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
-}
-
-.levelBadge {
-  color: white; padding: 6px 12px; border-radius: 8px;
-  font-weight: 800; font-size: 0.8rem; letter-spacing: 1px;
-}
-
-.iconBox {
-  background: #f8fafc; padding: 10px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-
-.cardBody h2 {
-  font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin: 0; line-height: 1;
-  color: #1e293b;
-}
-
-.problemTag {
-  font-size: 0.85rem; color: #ef4444; font-weight: 700; 
-  margin-top: 10px; margin-bottom: 20px; 
-  background: #fee2e2; display: inline-block; padding: 4px 10px; border-radius: 6px;
-}
-
-.expandedContent h4 {
-  font-size: 1.1rem; color: #1e293b; margin-bottom: 5px;
-}
-
-.expandedContent p {
-  color: #475569; line-height: 1.6; font-size: 0.95rem; margin-bottom: 20px;
-}
-
-.techStack {
-  display: flex; align-items: center; gap: 8px;
-  font-weight: 700; color: #1e293b; font-size: 0.8rem;
-  background: #f1f5f9; padding: 10px; border-radius: 8px;
-}
-
-.previewContent {
-  color: #cbd5e1; font-family: monospace; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;
-}
-
-/* 3. HULK SECTION */
-.hulkSection {
-  max-width: 1200px; margin: 0 auto 100px; background: #1e293b; border-radius: 40px; 
-  padding: 60px; color: white; position: relative; overflow: visible; margin-top: 100px;
-}
-.hulkContent { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
-.hulkText { flex: 1; z-index: 10; }
-.hulkText h2 { font-size: 1rem; color: #94a3b8; letter-spacing: 2px; margin-bottom: 10px; }
-.hulkText h1 { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; line-height: 1; margin-bottom: 20px; }
-.hulkText p { color: #cbd5e1; line-height: 1.6; margin-bottom: 40px; }
-.downloadBtn {
-  background: #22c55e; color: #052e16; text-decoration: none; display: inline-flex;
-  align-items: center; gap: 15px; padding: 15px 30px; border-radius: 20px; transition: transform 0.2s;
-}
-.downloadBtn:hover { transform: scale(1.05); background: #4ade80; }
-.btnMain { display: block; font-weight: 800; font-size: 1.1rem; }
-.btnSub { display: block; font-size: 0.8rem; opacity: 0.8; }
-.hulkImg { width: 120%; max-width: 500px; transform: scale(1.3) translateY(-10%); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
-
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-
-@media (max-width: 900px) {
-  .storyLine { gap: 40px; }
-  .glitchTitle { font-size: 2.5rem; }
-  .themeTitle { font-size: 2.5rem; }
-  .hulkContent { flex-direction: column; text-align: center; }
-  .hulkImg { margin-top: -50px; width: 100%; }
+@media (max-width: 768px) {
+  .missionWrapper {
+    padding-bottom: 72px;
+  }
+  .glitchBriefing {
+    margin-bottom: 36px;
+  }
+  .transmissionTag {
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+  }
+  .glitchCopy {
+    font-size: 0.95rem;
+  }
+  .shurikenTrigger {
+    width: 176px;
+    height: 176px;
+    margin-bottom: 20px;
+  }
+  .shurikenImg {
+    width: 122px;
+    height: 122px;
+  }
+  .revealMetaLine {
+    font-size: 0.72rem;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    border-radius: 16px;
+    line-height: 1.5;
+  }
 }

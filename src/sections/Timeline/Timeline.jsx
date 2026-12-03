@@ -1,20 +1,90 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Clock, Users, Zap, Code, Mic, Trophy, 
-  Gavel, Smartphone, Maximize2, Minimize2, AlertCircle 
+import {
+  Clock, Users, Zap, Code, Mic, Trophy,
+  Gavel, Maximize2, Minimize2, AlertCircle, ChevronDown
 } from 'lucide-react';
 import styles from './Timeline.module.css';
 
+// --- REUSABLE TOURNAMENT DATA ---
+const SCHEDULE_STAGES = [
+  {
+    stage: '01',
+    time: '09:00 AM',
+    end: '09:30 AM',
+    title: 'PROBLEM STATEMENT RELEASE',
+    desc: 'Official problem statement uploaded & arena briefing.',
+    icon: Users,
+  },
+  {
+    stage: '02',
+    time: '09:30 AM',
+    title: 'HACKATHON BEGINS',
+    desc: 'Teams start working. The 6-hour Shadow Battle is live.',
+    icon: Zap,
+  },
+  {
+    stage: '03',
+    time: '12:00 PM',
+    title: 'FIRST MENTORING ROUND',
+    desc: 'Key checkpoint for splitting teams into Pool A and Pool B.',
+    icon: Code,
+  },
+  {
+    stage: '04',
+    time: '03:30 PM',
+    title: 'FIRST PHASE EVALUATION',
+    desc: 'Each pool is evaluated; top 2 teams selected from each pool.',
+    icon: Gavel,
+  },
+  {
+    stage: '05',
+    time: 'FINAL STAGE',
+    title: 'FINAL PRESENTATION & CORONATION',
+    desc: 'Top teams present in front of everyone after evaluation, followed by Winner Announcement.',
+    icon: Trophy,
+    isFinal: true,
+  },
+];
+
+const DOJO_RULES = [
+  {
+    num: '01',
+    title: 'TEAM STRUCTURE',
+    icon: Users,
+    items: ['2–4 Members', '₹100 Entry Fee (Per Team)', 'BYOD (Laptops + Chargers)'],
+  },
+  {
+    num: '02',
+    title: 'CODE POLICY',
+    icon: Code,
+    items: ['Fresh Code Only', 'No Pre-built Templates', 'Open Source Libraries Allowed'],
+  },
+];
+
+const SCORING_SYSTEM = {
+  top4: [
+    { label: 'Innovation', pct: 30 },
+    { label: 'Functionality', pct: 30 },
+    { label: 'UI/UX', pct: 20 },
+    { label: 'Pitch', pct: 20 },
+  ],
+  finals: [
+    { label: 'Innovation', pct: 20 },
+    { label: 'Functionality', pct: 20 },
+    { label: 'UI/UX', pct: 20 },
+    { label: 'Pitch', pct: 20 },
+    { label: 'Market Viability', pct: 20 },
+  ],
+};
+
 const Timeline = () => {
-  // --- STATE ---
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [timeLeft, setTimeLeft] = useState(null);
   const [timerStatus, setTimerStatus] = useState('running');
 
-  // --- TIMER LOGIC ---
   const calculateTimeLeft = () => {
-    const targetDate = new Date('2026-02-17T14:30:00'); // TARGET: Feb 17, 2:30 PM
+    const targetDate = new Date('2026-12-07T15:30:00');
     const now = new Date();
     const difference = targetDate - now;
 
@@ -23,180 +93,292 @@ const Timeline = () => {
         days: Math.floor(difference / (1000 * 60 * 60 * 24)),
         hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
         minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60)
+        seconds: Math.floor((difference / 1000) % 60),
       };
     }
     return null;
   };
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      const newTime = calculateTimeLeft();
-      if (newTime) {
-        setTimeLeft(newTime);
+    const update = () => {
+      const next = calculateTimeLeft();
+      if (next) {
+        setTimeLeft(next);
       } else {
         setTimeLeft(null);
         setTimerStatus('ended');
-        clearInterval(timer);
       }
-    }, 1000);
+    };
+    update();
+    const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, []);
 
-  // --- DATA ---
-  const schedule = [
-    { time: "09:00 AM", end: "09:30 AM", title: "Assembly & Reveal", desc: "Inauguration & Problem Statement Drop", icon: <Users size={18}/>, color: "#3b82f6" },
-    { time: "09:30 AM", title: "Hacking Begins", desc: "The hunt for the Alpha starts now.", icon: <Zap size={18}/>, color: "#f97316" },
-    { time: "12:00 PM", title: "Mentoring Round", desc: "Expert feedback checkpoint. Pivot or persevere.", icon: <Code size={18}/>, color: "#10b981" },
-    { time: "02:30 PM", title: "CODE FREEZE", desc: "Stop coding. Submissions close immediately.", icon: <Clock size={18}/>, color: "#ef4444" },
-    { time: "02:30 PM", end: "03:30 PM", title: "Jury Evaluation", desc: "Top 2 teams selected from each pool.", icon: <Gavel size={18}/>, color: "#8b5cf6" },
-    { time: "03:30 PM", end: "04:30 PM", title: "Grand Finale", desc: "Shark Tank style pitch to the Final Jury.", icon: <Mic size={18}/>, color: "#ec4899" },
-    { time: "04:30 PM", title: "Coronation", desc: "Winner Announcement.", icon: <Trophy size={18}/>, color: "#eab308" }
-  ];
-
-  const rules = [
-    { title: "Team Structure", items: ["2-4 Members", "₹20 Entry Fee", "BYOD (Laptops + Chargers)"] },
-    { title: "Code Policy", items: ["Fresh Code Only", "No Pre-built Templates", "Open Source Libs Allowed"] },
-    { title: "Judging Criteria for Top 4", items: ["Innovation (30%)", "Functionality (30%)", "UI/UX (20%)", "Pitch (20%)"] },
-    { title: "Judging Criteria for Final's", items: ["Innovation (20%)", "Functionality (20%)", "UI/UX (20%)", "Pitch (20%)","Market Viability (20%)"] }
-  ];
-
   return (
-    <section className={styles.wrapper}>
-      
-      {/* Background Decor */}
-      <div className={styles.bgDecor}></div>
+    <section id="timeline" className={styles.wrapper}>
+      {/* Subtle floating crimson embers */}
+      <div className={styles.embersLayer} aria-hidden="true">
+        <span className={styles.ember}></span>
+        <span className={styles.ember}></span>
+        <span className={styles.ember}></span>
+        <span className={styles.ember}></span>
+      </div>
 
-      {/* --- STANDARD VIEW CONTAINER --- */}
-      <div className={styles.container}>
-        
-        {/* TIMER CARD (Mini) */}
-        <div className={styles.timerWrapper}>
-          <motion.div 
-            className={styles.timerCard}
-            whileHover={{ y: -5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <div className={styles.timerHeader}>
-              <div className={styles.liveBadge}>
-                <span className={styles.pulseDot}></span> LIVE
-              </div>
+      {/* 1. CINEMATIC ARENA HERO */}
+      <div className={styles.arenaHero}>
+        <motion.img
+          src="/pool-blue-duo.png"
+          alt=""
+          aria-hidden="true"
+          className={`${styles.arenaArtwork} ${styles.artworkLeft}`}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 0.22, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+        />
+        <motion.img
+          src="/pool-red-duo.png"
+          alt=""
+          aria-hidden="true"
+          className={`${styles.arenaArtwork} ${styles.artworkRight}`}
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 0.24, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+        />
+
+        <motion.div
+          className={styles.arenaHeroInner}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <span className={styles.arenaKicker}>TOURNAMENT CODEX // BETATHON 2026</span>
+          <h2 className={styles.arenaTitle}>SHADOW ARENA</h2>
+          <p className={styles.arenaSubtitle}>YOUR MISSION. YOUR RULES. YOUR BATTLE.</p>
+
+          {/* LIVE DEADLINE BAR (Preserved Timer + Focus Mode) */}
+          <div className={styles.timerBar}>
+            <div className={styles.timerMeta}>
+              <span className={styles.liveDot}></span>
               <span className={styles.timerLabel}>ROUND 1 DEADLINE</span>
-              <button 
-                className={styles.expandBtn} 
-                onClick={() => setIsFullScreen(true)}
-                title="Enter Focus Mode"
-              >
-                <Maximize2 size={20} />
-              </button>
             </div>
 
             {timerStatus === 'running' && timeLeft ? (
               <div className={styles.miniClock}>
-                <TimeUnit val={timeLeft.days} label="DAYS" />
+                <TimeUnit val={timeLeft.days} label="D" />
                 <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.hours} label="HRS" />
+                <TimeUnit val={timeLeft.hours} label="H" />
                 <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.minutes} label="MIN" />
+                <TimeUnit val={timeLeft.minutes} label="M" />
                 <span className={styles.miniColon}>:</span>
-                <TimeUnit val={timeLeft.seconds} label="SEC" />
+                <TimeUnit val={timeLeft.seconds} label="S" />
               </div>
             ) : (
-              <div className={styles.timeUpMini}>TIME UP</div>
+              <span className={styles.timeUpMini}>TIME UP</span>
             )}
-          </motion.div>
+
+            <button
+              type="button"
+              className={styles.expandBtn}
+              onClick={() => setIsFullScreen(true)}
+              title="Enter Focus Mode"
+            >
+              <Maximize2 size={16} />
+              <span>FOCUS</span>
+            </button>
+          </div>
+
+          <div className={styles.scrollCue}>
+            <ChevronDown size={20} />
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 2. THE BATTLE PATH — CONTINUOUS VERTICAL TIMELINE */}
+      <div className={styles.sectionBlock}>
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionKicker}>01 // MISSION PROGRESSION</span>
+          <h3 className={styles.sectionHeading}>THE BATTLE PATH</h3>
         </div>
 
-        {/* CONTENT GRID */}
-        <div className={styles.contentGrid}>
-          
-          {/* LEFT: TIMELINE */}
-          <div className={styles.colLeft}>
-            <div className={styles.colHeader}>
-              <h2>The Event Roadmap</h2>
-              <p>Your journey from start to finish.</p>
-            </div>
-            
-            <div className={styles.timelineList}>
-              <div className={styles.trackLine}></div>
-              {schedule.map((item, i) => (
-                <div key={i} className={styles.timeRow}>
-                  <div className={styles.timeMarker}>
-                    <span className={styles.timeText}>{item.time}</span>
-                    <div className={styles.dot} style={{ background: item.color }}>{item.icon}</div>
+        <div className={styles.battlePathLayout}>
+          <div className={styles.battlePath}>
+            <div className={styles.crimsonSpine} aria-hidden="true"></div>
+
+            {SCHEDULE_STAGES.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.stage}
+                  className={`${styles.pathRow} ${item.isFinal ? styles.finalRow : ''}`}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.45, delay: index * 0.05 }}
+                >
+                  <div className={styles.timeCol}>
+                    <span className={styles.timeValue}>{item.time}</span>
+                    {item.end && <span className={styles.timeEnd}>UNTIL {item.end}</span>}
                   </div>
-                  <div className={styles.eventCard}>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                    {item.end && <span className={styles.durationTag}>Until {item.end}</span>}
+
+                  <div className={styles.nodeCol}>
+                    <div className={`${styles.checkpoint} ${item.isFinal ? styles.finalCheckpoint : ''}`}>
+                      <Icon size={15} />
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+
+                  <div className={styles.detailCol}>
+                    <div className={styles.stageRowHeader}>
+                      <span className={styles.stageNum}>{item.stage}</span>
+                      <h4 className={styles.stageTitle}>{item.title}</h4>
+                    </div>
+                    <p className={styles.stageDesc}>{item.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
-          {/* RIGHT: RULES */}
-          <div className={styles.colRight}>
-            <div className={styles.colHeader}>
-              <h2>The Rulebook</h2>
-              <p>Guidelines to keep the game fair.</p>
+          <motion.div
+            className={styles.battleScrollCol}
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className={styles.scrollFlip}>
+              <motion.img
+                src="/battle-scroll-master.png"
+                alt="Shadow Master Unfurled Battle Scroll"
+                className={styles.battleScrollImg}
+                animate={{ y: [-8, 8, -8] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              />
             </div>
-
-            <div className={styles.rulesGrid}>
-              {rules.map((rule, i) => (
-                <div key={i} className={styles.ruleBox}>
-                  <div className={styles.ruleIconHeader}>
-                    {i === 0 && <Users className={styles.ruleIcon} />}
-                    {i === 1 && <Code className={styles.ruleIcon} />}
-                    {i === 2 && <Gavel className={styles.ruleIcon} />}
-                    <h3>{rule.title}</h3>
-                  </div>
-                  <ul>
-                    {rule.items.map((txt, idx) => (
-                      <li key={idx}>{txt}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              
-              <div className={styles.noteBox}>
-                <AlertCircle size={20} />
-                <p><strong>Note:</strong> Decisions made by the jury are final and binding.</p>
-              </div>
-            </div>
-          </div>
-
+          </motion.div>
         </div>
       </div>
 
-      {/* --- FULL SCREEN OVERLAY (THE PORTAL) --- */}
+      {/* 3. THE DOJO CODE — EDITORIAL RULEBOOK */}
+      <div className={styles.sectionBlock}>
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionKicker}>02 // TOURNAMENT REGULATIONS</span>
+          <h3 className={styles.sectionHeading}>THE DOJO CODE</h3>
+        </div>
+
+        <div className={styles.codexList}>
+          {DOJO_RULES.map((section, idx) => {
+            const Icon = section.icon;
+            return (
+              <motion.div
+                key={section.num}
+                className={styles.codexRow}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+              >
+                <div className={styles.codexNumCol}>
+                  <span className={styles.codexNum}>{section.num}</span>
+                </div>
+
+                <div className={styles.codexTitleCol}>
+                  <div className={styles.codexHeadingRow}>
+                    <Icon size={18} className={styles.codexIcon} />
+                    <h4>{section.title}</h4>
+                  </div>
+                </div>
+
+                <ul className={styles.codexItems}>
+                  {section.items.map((rule, rIdx) => (
+                    <li key={rIdx}>{rule}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
+
+          <div className={styles.juryNote}>
+            <AlertCircle size={18} />
+            <p>
+              <strong>JURY MANDATE:</strong> Decisions made by the jury are final and binding.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. THE JUDGMENT — SCORING SYSTEM */}
+      <div className={styles.sectionBlock}>
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionKicker}>03 // EVALUATION MATRIX</span>
+          <h3 className={styles.sectionHeading}>THE JUDGMENT</h3>
+        </div>
+
+        <div className={styles.judgmentGrid}>
+          <ScoringColumn
+            badge="PRELIMINARY ROUND"
+            title="TOP 4 SELECTION"
+            criteria={SCORING_SYSTEM.top4}
+          />
+          <ScoringColumn
+            badge="CHAMPIONSHIP ROUND"
+            title="GRAND FINALS"
+            criteria={SCORING_SYSTEM.finals}
+            isFinals
+          />
+        </div>
+      </div>
+
+      {/* 5. FINAL CALL TO ACTION */}
+      <motion.div
+        className={styles.closingBanner}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+      >
+        <img
+          src="/shuriken.png"
+          alt=""
+          aria-hidden="true"
+          className={styles.closingAccent}
+        />
+        <h3 className={styles.closingTitle}>ONLY THE STRONG SURVIVE.</h3>
+        <p className={styles.closingSub}>PREPARE YOUR TEAM. ENTER THE ARENA.</p>
+      </motion.div>
+
+      {/* --- FULL SCREEN FOCUS OVERLAY --- */}
       <AnimatePresence>
         {isFullScreen && (
-          <motion.div 
+          <motion.div
             className={styles.fsOverlay}
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
+            exit={{ opacity: 0, scale: 0.94 }}
           >
-            {/* Background Animation */}
             <div className={styles.fsBackground}>
-              <motion.img 
-                src="/doctor-strange-removed-bg.png" 
-                className={styles.fsStrange} 
-                animate={{ y: [-20, 20, -20] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              <motion.img
+                src="/shadow-ninja-3d.png"
+                alt="Shadow Warrior"
+                className={styles.fsNinja}
+                animate={{ y: [-14, 14, -14] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               />
-              <motion.div 
-                className={styles.fsMandala}
+              <motion.img
+                src="/shuriken.png"
+                alt=""
+                aria-hidden="true"
+                className={styles.fsSeal}
                 animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
               />
             </div>
 
-            {/* Content */}
             <div className={styles.fsContent}>
               <div className={styles.fsHeader}>
-                <span className={styles.fsTitle}>ALPHATHON 2026</span>
+                <span className={styles.fsTitle}>BETATHON 2026</span>
                 <span className={styles.fsSubtitle}>ROUND 1 ENDS IN</span>
               </div>
 
@@ -211,26 +393,61 @@ const Timeline = () => {
                   <FSTimeUnit val={timeLeft.seconds} label="SECONDS" />
                 </div>
               ) : (
-                <h1 className={styles.fsTimeUp}>TIME'S UP!</h1>
+                <h1 className={styles.fsTimeUp}>TIME&apos;S UP!</h1>
               )}
             </div>
 
-            <button 
+            <button
+              type="button"
               className={styles.minimizeBtn}
               onClick={() => setIsFullScreen(false)}
             >
-              <Minimize2 size={24} />
+              <Minimize2 size={20} />
               <span>EXIT FOCUS MODE</span>
             </button>
           </motion.div>
         )}
       </AnimatePresence>
-
     </section>
   );
 };
 
-// --- SUB-COMPONENTS for Clean Code ---
+// --- REUSABLE SUB-COMPONENTS ---
+
+const ScoringColumn = ({ badge, title, criteria, isFinals = false }) => (
+  <motion.div
+    className={`${styles.scoringPanel} ${isFinals ? styles.scoringFinals : ''}`}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.25 }}
+    transition={{ duration: 0.5 }}
+  >
+    <div className={styles.scoringHeader}>
+      <span className={styles.scoringBadge}>{badge}</span>
+      <h4>{title}</h4>
+    </div>
+
+    <div className={styles.barsStack}>
+      {criteria.map((item, idx) => (
+        <div key={item.label} className={styles.barRow}>
+          <div className={styles.barLabelRow}>
+            <span className={styles.barName}>{item.label}</span>
+            <span className={styles.barPct}>{item.pct}%</span>
+          </div>
+          <div className={styles.barTrack}>
+            <motion.div
+              className={styles.barFill}
+              initial={{ width: 0 }}
+              whileInView={{ width: `${item.pct}%` }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.8, delay: idx * 0.08, ease: 'easeOut' }}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </motion.div>
+);
 
 const TimeUnit = ({ val, label }) => (
   <div className={styles.timeUnit}>
@@ -241,9 +458,7 @@ const TimeUnit = ({ val, label }) => (
 
 const FSTimeUnit = ({ val, label }) => (
   <div className={styles.fsUnit}>
-    <div className={styles.fsValBox}>
-      {val < 10 ? `0${val}` : val}
-    </div>
+    <div className={styles.fsValBox}>{val < 10 ? `0${val}` : val}</div>
     <span className={styles.fsLbl}>{label}</span>
   </div>
 );

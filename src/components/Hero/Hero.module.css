@@ -1,7 +1,7 @@
 .heroWrapper {
   height: 100vh;
   width: 100%;
-  background: #f8fafc; /* Clean Light Base */
+  background: #050505;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -9,39 +9,83 @@
   justify-content: center;
   align-items: center;
   font-family: 'Outfit', sans-serif;
+  perspective: 1200px;
 }
 
-/* 1. NOISE TEXTURE (The "Film" Look) */
+/* Smooth bottom-edge bridge into the next section */
+.heroWrapper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(90px, 14vh, 160px);
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 5, 0) 0%,
+    rgba(5, 5, 5, 0.55) 55%,
+    #050505 100%
+  );
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* 1. MULTI-NINJA LEAPING BACKGROUND */
+.bgImageWrapper {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.15) brightness(0.85);
+}
+
+.bgVignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(5, 5, 5, 0.35) 0%,
+    rgba(5, 5, 5, 0.65) 55%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+}
+
+/* 2. NOISE TEXTURE */
 .noise {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: url('https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png'); /* Or any subtle noise png */
-  opacity: 0.03;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png');
+  opacity: 0.04;
   pointer-events: none;
   z-index: 50;
 }
 
-/* 2. BACKGROUND BLOBS (Ambient Lighting) */
+/* 3. SUBTLE ACCENT AURA (~10% color budget) */
 .bgGlows {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.glowBlue {
+.auraCore {
   position: absolute;
-  top: -10%; left: -10%;
-  width: 50vw; height: 50vw;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-  filter: blur(80px);
-}
-
-.glowRed {
-  position: absolute;
-  bottom: -10%; right: -10%;
-  width: 50vw; height: 50vw;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.1) 0%, transparent 70%);
-  filter: blur(80px);
+  top: 15%;
+  right: 8%;
+  width: 38vw;
+  height: 38vw;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.16) 0%, transparent 68%);
+  filter: blur(75px);
 }
 
 .container {
@@ -53,7 +97,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* TOP BAR */
@@ -62,6 +106,7 @@
   top: 40px;
   display: flex;
   gap: 15px;
+  z-index: 10;
 }
 
 .infoPill {
@@ -69,20 +114,20 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 30px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #475569;
+  color: #f4f4f5;
   letter-spacing: 1px;
 }
 
-/* TYPOGRAPHY - THE "ALPHA" */
+/* TYPOGRAPHY - BETA / THON */
 .titleContainer {
   position: relative;
-  z-index: 1; /* Behind Spiderman */
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -92,39 +137,60 @@
 
 .megaText {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(5rem, 16vw, 18rem); /* MASSIVE RESPONSIVE TEXT */
+  font-size: clamp(5rem, 16vw, 18rem);
   font-weight: 800;
-  color: #1e293b;
+  color: #ffffff;
   letter-spacing: -0.05em;
   margin: 0;
   user-select: none;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
 }
 
 .outline {
   color: transparent;
-  -webkit-text-stroke: 2px #cbd5e1; /* Outline effect */
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
   position: relative;
-  z-index: 3; /* Just in case we want text over Spidey later, but usually Spidey is over this */
+  z-index: 2;
+  text-shadow: none;
 }
 
-/* SPIDERMAN */
-.spideyWrapper {
+/* 3D POP-OUT NINJA FOREGROUND */
+.ninja3dWrapper {
   position: absolute;
   top: 0;
-  right: 5%; /* Offset to the right */
+  right: 2%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2; /* In Front of text */
+  z-index: 3;
   pointer-events: none;
+  perspective: 1000px;
 }
 
-.spiderman {
-  height: 90vh; /* Takes up most of screen */
+.flipHorizontal {
+  transform: scaleX(-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ninja3dStage {
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ninja3d {
+  height: 86vh;
+  max-width: 55vw;
   object-fit: contain;
-  filter: drop-shadow(30px 30px 50px rgba(0, 0, 0, 0.25));
-  transform: rotate(5deg);
+  filter:
+    drop-shadow(0 0 26px rgba(220, 38, 38, 0.5))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.18))
+    drop-shadow(0 25px 35px rgba(0, 0, 0, 0.85));
+  will-change: transform;
 }
 
 /* BOTTOM TEXT */
@@ -136,17 +202,19 @@
 
 .tagline {
   font-size: 1.2rem;
-  color: #64748b;
+  color: #d4d4d8;
   letter-spacing: 2px;
   font-weight: 400;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
 .highlight {
-  color: #ef4444;
+  color: #ffffff;
   font-weight: 800;
+  text-shadow: 0 0 16px rgba(220, 38, 38, 0.75);
 }
 
-/* THE COMMAND DOCK (Floating Nav) */
+/* THE COMMAND DOCK (Monochrome Glass Nav) */
 .dockWrapper {
   position: absolute;
   bottom: 40px;
@@ -161,13 +229,13 @@
   align-items: center;
   gap: 10px;
   padding: 10px 15px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(12, 12, 12, 0.78);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 24px;
-  box-shadow: 
-    0 20px 40px -5px rgba(0, 0, 0, 0.1), 
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+  box-shadow:
+    0 20px 40px -5px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: transform 0.3s;
 }
 
@@ -180,7 +248,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 70px;
+  width: 72px;
   height: 60px;
   border: none;
   background: transparent;
@@ -191,72 +259,114 @@
 }
 
 .dockItem:hover {
-  background: rgba(255, 255, 255, 0.8);
-  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.08);
 }
 
 .iconBox {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f1f5f9;
-  width: 36px; height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .dockLabel {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #475569;
-}
-
-.verticalDivider {
-  width: 1px;
-  height: 40px;
-  background: #e2e8f0;
-  margin: 0 10px;
-}
-
-.registerBtn {
-  background: #0f172a;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 16px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.registerBtn:hover {
-  background: #2563eb;
-  transform: scale(1.05);
-  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+  color: #e4e4e7;
 }
 
 .scrollIndicator {
   position: absolute;
   bottom: 10px;
   z-index: 10;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 /* MOBILE */
 @media (max-width: 900px) {
-  .megaText { font-size: 18vw; }
-  .spiderman { height: 50vh; top: auto; bottom: 15%; right: -20%; transform: rotate(0deg); }
-  .glassDock { 
-    width: 90%; 
-    justify-content: space-between; 
-    padding: 15px; 
-    bottom: 20px;
+  .topBar {
+    top: 16px;
+    width: 92%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .infoPill {
+    padding: 6px 11px;
+    font-size: 0.68rem;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .bgImageWrapper {
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 10vh;
+  }
+  .bgImage {
+    width: 135%;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    filter: contrast(1.2) brightness(1.05);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 80%, transparent 100%);
+  }
+  .bgVignette {
+    background: radial-gradient(
+      circle at center 35%,
+      rgba(5, 5, 5, 0.15) 0%,
+      rgba(5, 5, 5, 0.45) 60%,
+      rgba(0, 0, 0, 0.88) 100%
+    );
+  }
+  .titleContainer {
+    margin-top: -32vh;
+    margin-bottom: 0;
+    z-index: 4;
+  }
+  .megaText {
+    font-size: 20vw;
+  }
+  .ninja3dWrapper {
+    top: auto;
+    bottom: 14vh;
+    left: 0;
+    right: 0;
+    height: 46vh;
+    z-index: 3;
+  }
+  .ninja3d {
+    height: 44vh;
+    max-width: 88vw;
+  }
+  .bottomContent {
+    position: absolute;
+    bottom: 96px;
+    margin-top: 0;
+    z-index: 5;
+    padding: 0 16px;
+    text-align: center;
+  }
+  .tagline {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+  .dockWrapper {
+    bottom: 22px;
+  }
+  .glassDock {
+    width: 88%;
+    justify-content: space-between;
+    padding: 10px 14px;
   }
   .dockItem { width: auto; height: auto; }
-  .dockLabel { display: none; } /* Hide labels on mobile to save space */
-  .registerBtn { padding: 10px 16px; font-size: 0.9rem; }
-  .verticalDivider { margin: 0 5px; }
+  .dockLabel { display: none; }
 }

@@ -1,0 +1,285 @@
+.tabletWrapper {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+  perspective: 1100px;
+}
+
+.tabletCard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+}
+
+.tabletWrapper:hover .tabletCard {
+  transform: translateY(-7px) rotateX(2deg) scale(1.015);
+}
+
+.poolA:hover .tabletCard {
+  filter: drop-shadow(0 22px 34px rgba(37, 99, 235, 0.34));
+}
+
+.poolB:hover .tabletCard {
+  filter: drop-shadow(0 22px 34px rgba(220, 53, 69, 0.34));
+}
+
+.frameImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Subtle metallic inner edge highlight matching Pool A (blue) or Pool B (crimson) */
+.innerGlow {
+  position: absolute;
+  top: 29.2%;
+  left: 27.2%;
+  right: 27.2%;
+  bottom: 15.2%;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.poolA .innerGlow {
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow: inset 0 0 22px rgba(37, 99, 235, 0.14);
+}
+
+.poolB .innerGlow {
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  box-shadow: inset 0 0 22px rgba(220, 53, 69, 0.14);
+}
+
+.poolA:hover .innerGlow {
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: inset 0 0 28px rgba(37, 99, 235, 0.26);
+}
+
+.poolB:hover .innerGlow {
+  border-color: rgba(248, 113, 113, 0.55);
+  box-shadow: inset 0 0 28px rgba(220, 53, 69, 0.26);
+}
+
+/* Safe content overlay strictly inside the inner gold border */
+.innerContent {
+  position: absolute;
+  top: 30.2%;
+  left: 28.4%;
+  right: 28.4%;
+  bottom: 16.4%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 6px 8px 8px;
+  overflow: hidden;
+}
+
+/* TOP: Clan Label & Centered Logo */
+.topSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.clanLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.poolA .clanLabel {
+  color: #93c5fd;
+}
+
+.poolB .clanLabel {
+  color: #fca5a5;
+}
+
+.logoRing {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 3px;
+  background: #0f1219;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.poolA .logoRing {
+  border: 1.5px solid rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.28);
+}
+
+.poolB .logoRing {
+  border: 1.5px solid rgba(239, 68, 68, 0.55);
+  box-shadow: 0 0 14px rgba(220, 53, 69, 0.28);
+}
+
+.teamLogo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* MIDDLE: Team Name & Dept Badge */
+.middleSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.teamName {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Syne', sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.deptBadge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.poolA .deptBadge {
+  background: rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(96, 165, 250, 0.48);
+  color: #dbeafe;
+}
+
+.poolB .deptBadge {
+  background: rgba(220, 53, 69, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.48);
+  color: #fee2e2;
+}
+
+/* BOTTOM: Ornamental Divider & Squad Members */
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 78%;
+  margin-bottom: 2px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+}
+
+.poolA .dividerLine {
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), transparent);
+}
+
+.poolB .dividerLine {
+  background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.55), transparent);
+}
+
+.dividerDiamond {
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+}
+
+.poolA .dividerDiamond {
+  background: #60a5fa;
+}
+
+.poolB .dividerDiamond {
+  background: #f87171;
+}
+
+.membersLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.membersText {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(0.68rem, 1.05vw, 0.78rem);
+  color: #e2e8f0;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* --- RESPONSIVE: MOBILE --- */
+@media (max-width: 640px) {
+  .tabletWrapper {
+    max-width: 390px;
+  }
+
+  .tabletWrapper:hover .tabletCard {
+    transform: translateY(-4px);
+  }
+
+  .innerContent {
+    padding: 5px 6px 6px;
+  }
+
+  .logoRing {
+    width: 54px;
+    height: 54px;
+  }
+
+  .clanLabel {
+    font-size: 0.52rem;
+    letter-spacing: 1.4px;
+  }
+
+  .teamName {
+    font-size: 0.96rem;
+  }
+
+  .membersLabel {
+    font-size: 0.52rem;
+  }
+
+  .membersText {
+    font-size: 0.7rem;
+    line-height: 1.32;
+  }
+}

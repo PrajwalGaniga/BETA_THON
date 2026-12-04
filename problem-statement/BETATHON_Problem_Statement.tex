@@ -1,0 +1,395 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=17mm,bottom=17mm,left=13mm,right=13mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+% --- FONTS (Static Windows System Fonts via XeLaTeX) ---
+\setmainfont{Segoe UI}[
+  UprightFont = *,
+  BoldFont = * Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Bold Italic
+]
+\newfontfamily\DisplayFont{Segoe UI Black}
+\newfontfamily\SerifFont{Georgia}
+\newfontfamily\MonoFont{Consolas}
+
+% --- LIGHT-THEMED BETATHON PALETTE ---
+\definecolor{IvoryBg}{HTML}{FBF9F5}
+\definecolor{CardWhite}{HTML}{FFFFFF}
+\definecolor{SoftSlate}{HTML}{F1F4F9}
+\definecolor{InkNavy}{HTML}{141C2E}
+\definecolor{MutedSlate}{HTML}{58647A}
+\definecolor{Crimson}{HTML}{C81E2B}
+\definecolor{CrimsonSoft}{HTML}{FDF2F3}
+\definecolor{AntiqueGold}{HTML}{B38839}
+\definecolor{GoldSoft}{HTML}{FAF4E8}
+\definecolor{AzureBlue}{HTML}{2563EB}
+\definecolor{BorderGrey}{HTML}{DCE2EC}
+
+\color{InkNavy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+% --- PAGE 1 BACKGROUND & LAYERED 3D SCENE ---
+\newcommand{\DrawPageOneScene}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Base warm ivory paper
+    \fill[IvoryBg] (current page.south west) rectangle (current page.north east);
+
+    % Background depth: light-ivory atmospheric ninja mist across upper/right sky
+    \node[anchor=north east, inner sep=0pt, opacity=0.88]
+      at ([xshift=4mm,yshift=-3mm]current page.north east)
+      {\includegraphics[width=21.6cm]{assets/shadow-mist-light.png}};
+
+    % Soft left ivory gradient wash so left editorial column has crisp contrast
+    \shade[left color=IvoryBg, right color=IvoryBg!0]
+      (current page.south west) rectangle ([xshift=13.5cm]current page.north west);
+
+    % Subtle top crimson architectural bar
+    \fill[Crimson] ([yshift=-2.2mm]current page.north west) rectangle (current page.north east);
+
+    % Midground 3D perspective rings & soft floor shadow behind Foreground Ninja
+    \begin{scope}[shift={([xshift=-5.55cm,yshift=-1.35cm]current page.east)}]
+      \fill[Crimson!9] (0,1.2) circle (3.45cm);
+      \draw[AntiqueGold!65, line width=1.0pt, dashed] (0,1.2) circle (3.9cm);
+      \draw[Crimson!45, line width=0.7pt] (0,1.2) circle (3.1cm);
+      \draw[AntiqueGold!55, line width=0.8pt, rotate=-14] (0,0.35) ellipse (4.2cm and 1.2cm);
+      % Ground contact shadow
+      \fill[InkNavy!16] (0,-7.6) ellipse (2.9cm and 0.36cm);
+      \fill[InkNavy!8] (0,-7.6) ellipse (3.9cm and 0.52cm);
+    \end{scope}
+
+    % Foreground dominant 3D BETATHON Ninja Warrior (fits cleanly inside gold frame)
+    \node[anchor=center, inner sep=0pt]
+      at ([xshift=-5.55cm,yshift=-1.15cm]current page.east)
+      {\includegraphics[height=17.0cm,keepaspectratio]{assets/shadow-ninja-3d.png}};
+
+    % Double Hairline Frame & Corner Brackets
+    \draw[BorderGrey, line width=0.8pt]
+      ([xshift=7.5mm,yshift=-7.5mm]current page.north west) rectangle
+      ([xshift=-7.5mm,yshift=7.5mm]current page.south east);
+    \draw[AntiqueGold!55, line width=0.45pt]
+      ([xshift=9.2mm,yshift=-9.2mm]current page.north west) rectangle
+      ([xshift=-9.2mm,yshift=9.2mm]current page.south east);
+    \draw[Crimson, line width=1.4pt]
+      ([xshift=7.5mm,yshift=-15.5mm]current page.north west) --
+      ([xshift=7.5mm,yshift=-7.5mm]current page.north west) --
+      ([xshift=15.5mm,yshift=-7.5mm]current page.north west);
+    \draw[Crimson, line width=1.4pt]
+      ([xshift=-15.5mm,yshift=-7.5mm]current page.north east) --
+      ([xshift=-7.5mm,yshift=-7.5mm]current page.north east) --
+      ([xshift=-7.5mm,yshift=-15.5mm]current page.north east);
+    \draw[AntiqueGold, line width=1.4pt]
+      ([xshift=7.5mm,yshift=15.5mm]current page.south west) --
+      ([xshift=7.5mm,yshift=7.5mm]current page.south west) --
+      ([xshift=15.5mm,yshift=7.5mm]current page.south west);
+    \draw[AntiqueGold, line width=1.4pt]
+      ([xshift=-15.5mm,yshift=7.5mm]current page.south east) --
+      ([xshift=-7.5mm,yshift=7.5mm]current page.south east) --
+      ([xshift=-7.5mm,yshift=15.5mm]current page.south east);
+
+    % Running Header & Footer
+    \node[anchor=west] at ([xshift=13.5mm,yshift=-12.8mm]current page.north west)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{MutedSlate} BETATHON 2026 // OFFICIAL CHALLENGE};
+    \node[anchor=east] at ([xshift=-13.5mm,yshift=-12.8mm]current page.north east)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{Crimson} ACT I // THE HUMAN EXPERIENCE};
+    \node[anchor=west] at ([xshift=13.5mm,yshift=12.5mm]current page.south west)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{MutedSlate} BODYVERSE — YOUR LIFE. YOUR BODY. YOUR DIGITAL TWIN.};
+    \node[opacity=0.3] at ([yshift=12.5mm]current page.south)
+      {\includegraphics[width=4.2mm]{assets/shuriken.png}};
+    \node[anchor=east] at ([xshift=-13.5mm,yshift=12.5mm]current page.south east)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{InkNavy} PAGE 1 OF 2};
+  \end{tikzpicture}%
+}
+
+% --- PAGE 2 BACKGROUND & LAYERED 3D ANATOMICAL SCENE ---
+\newcommand{\DrawPageTwoScene}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Base warm ivory paper
+    \fill[IvoryBg] (current page.south west) rectangle (current page.north east);
+    \fill[Crimson] ([yshift=-2.2mm]current page.north west) rectangle (current page.north east);
+
+    % Midground 3D Anatomical Twin Stage (Left Column, cleanly bounded <= 9.6cm)
+    \begin{scope}[shift={([xshift=4.85cm,yshift=2.45cm]current page.west)}]
+      \fill[AzureBlue!6] (0,2.3) circle (2.95cm);
+      \fill[Crimson!6] (0,-0.4) circle (3.15cm);
+      \draw[AntiqueGold!55, line width=0.8pt, dashed] (0,0.9) ellipse (3.25cm and 7.2cm);
+      \draw[AzureBlue!35, line width=0.6pt, rotate=8] (0,1.1) ellipse (3.65cm and 1.1cm);
+      \draw[Crimson!40, line width=0.6pt, rotate=-10] (0,-1.9) ellipse (3.75cm and 1.1cm);
+      % Ground contact shadow
+      \fill[InkNavy!16] (0,-7.45) ellipse (2.2cm and 0.30cm);
+      \fill[InkNavy!8] (0,-7.45) ellipse (3.0cm and 0.45cm);
+    \end{scope}
+
+    % Dominant 3D Human Body Digital Twin Figure (~15.0cm tall)
+    \node[anchor=center, inner sep=0pt]
+      at ([xshift=4.85cm,yshift=2.45cm]current page.west)
+      {\includegraphics[height=15.0cm,keepaspectratio]{assets/digital-twin-body-3d.png}};
+
+    % Clean non-overlapping conceptual callouts strictly inside left stage (x <= 9.6cm)
+    \begin{scope}[shift={([xshift=4.85cm,yshift=2.45cm]current page.west)}]
+      % Right-side short pills ending before x = 4.65cm (i.e. < 9.5cm from left page edge)
+      \draw[AzureBlue!70, line width=0.6pt] (0.5,6.45) -- (1.85,6.95);
+      \fill[AzureBlue] (0.5,6.45) circle (1.5pt);
+      \node[anchor=west, fill=CardWhite, draw=AzureBlue!40, rounded corners=2pt, inner xsep=4.5pt, inner ysep=2pt]
+        at (1.85,6.95) {\MonoFont\fontsize{6.2}{7.4}\selectfont\color{AzureBlue}\textbf{NEURAL}};
+
+      \draw[Crimson!75, line width=0.6pt] (0.45,3.5) -- (1.85,3.95);
+      \fill[Crimson] (0.45,3.5) circle (1.5pt);
+      \node[anchor=west, fill=CardWhite, draw=Crimson!40, rounded corners=2pt, inner xsep=4.5pt, inner ysep=2pt]
+        at (1.85,3.95) {\MonoFont\fontsize{6.2}{7.4}\selectfont\color{Crimson}\textbf{CARDIO}};
+
+      \draw[Crimson!75, line width=0.6pt] (0.75,1.4) -- (1.85,1.65);
+      \fill[Crimson] (0.75,1.4) circle (1.5pt);
+      \node[anchor=west, fill=CardWhite, draw=Crimson!40, rounded corners=2pt, inner xsep=4.5pt, inner ysep=2pt]
+        at (1.85,1.65) {\MonoFont\fontsize{6.2}{7.4}\selectfont\color{Crimson}\textbf{MUSCULAR}};
+
+      % Left-side pills anchored inward from left frame
+      \draw[AzureBlue!70, line width=0.6pt] (-0.65,3.9) -- (-1.65,4.45);
+      \fill[AzureBlue] (-0.65,3.9) circle (1.5pt);
+      \node[anchor=east, fill=CardWhite, draw=AzureBlue!40, rounded corners=2pt, inner xsep=4.5pt, inner ysep=2pt]
+        at (-1.65,4.45) {\MonoFont\fontsize{6.2}{7.4}\selectfont\color{AzureBlue}\textbf{RESPIRATORY}};
+
+      \draw[AntiqueGold!85, line width=0.6pt] (-0.55,-2.95) -- (-1.65,-2.55);
+      \fill[AntiqueGold] (-0.55,-2.95) circle (1.5pt);
+      \node[anchor=east, fill=CardWhite, draw=AntiqueGold!50, rounded corners=2pt, inner xsep=4.5pt, inner ysep=2pt]
+        at (-1.65,-2.55) {\MonoFont\fontsize{6.2}{7.4}\selectfont\color{AntiqueGold}\textbf{SKELETAL}};
+    \end{scope}
+
+    % Double Hairline Frame & Corner Brackets
+    \draw[BorderGrey, line width=0.8pt]
+      ([xshift=7.5mm,yshift=-7.5mm]current page.north west) rectangle
+      ([xshift=-7.5mm,yshift=7.5mm]current page.south east);
+    \draw[AntiqueGold!55, line width=0.45pt]
+      ([xshift=9.2mm,yshift=-9.2mm]current page.north west) rectangle
+      ([xshift=-9.2mm,yshift=9.2mm]current page.south east);
+    \draw[Crimson, line width=1.4pt]
+      ([xshift=7.5mm,yshift=-15.5mm]current page.north west) --
+      ([xshift=7.5mm,yshift=-7.5mm]current page.north west) --
+      ([xshift=15.5mm,yshift=-7.5mm]current page.north west);
+    \draw[Crimson, line width=1.4pt]
+      ([xshift=-15.5mm,yshift=-7.5mm]current page.north east) --
+      ([xshift=-7.5mm,yshift=-7.5mm]current page.north east) --
+      ([xshift=-7.5mm,yshift=-15.5mm]current page.north east);
+    \draw[AntiqueGold, line width=1.4pt]
+      ([xshift=7.5mm,yshift=15.5mm]current page.south west) --
+      ([xshift=7.5mm,yshift=7.5mm]current page.south west) --
+      ([xshift=15.5mm,yshift=7.5mm]current page.south west);
+    \draw[AntiqueGold, line width=1.4pt]
+      ([xshift=-15.5mm,yshift=7.5mm]current page.south east) --
+      ([xshift=-7.5mm,yshift=7.5mm]current page.south east) --
+      ([xshift=-7.5mm,yshift=15.5mm]current page.south east);
+
+    % Running Header & Footer
+    \node[anchor=west] at ([xshift=13.5mm,yshift=-12.8mm]current page.north west)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{MutedSlate} BETATHON 2026 // OFFICIAL CHALLENGE};
+    \node[anchor=east] at ([xshift=-13.5mm,yshift=-12.8mm]current page.north east)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{Crimson} ACT II // BEYOND WHAT WE SEE};
+    \node[anchor=west] at ([xshift=13.5mm,yshift=12.5mm]current page.south west)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{MutedSlate} BODYVERSE — YOUR LIFE. YOUR BODY. YOUR DIGITAL TWIN.};
+    \node[opacity=0.3] at ([yshift=12.5mm]current page.south)
+      {\includegraphics[width=4.2mm]{assets/shuriken.png}};
+    \node[anchor=east] at ([xshift=-13.5mm,yshift=12.5mm]current page.south east)
+      {\MonoFont\fontsize{7.2}{9}\selectfont\color{InkNavy} PAGE 2 OF 2};
+  \end{tikzpicture}%
+}
+
+% --- 3D DIMENSIONAL TITLE HELPER ---
+\newcommand{\TitleThreeD}[2]{%
+  \noindent\begin{tikzpicture}[baseline=(front.base)]
+    \node[anchor=west, inner sep=0pt, text=InkNavy!16] at (0.8mm,-0.8mm)
+      {\DisplayFont\fontsize{36}{38}\selectfont #1#2};
+    \node[anchor=west, inner sep=0pt] (front) at (0,0)
+      {\DisplayFont\fontsize{36}{38}\selectfont\color{InkNavy}#1\color{Crimson}#2};
+  \end{tikzpicture}%
+}
+
+\newcommand{\RoadmapRow}[4]{%
+  % #1=Color, #2=Time, #3=Title, #4=Desc
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=BorderGrey, line width=0.55pt, fill=CardWhite, fill opacity=0.95, text opacity=1,
+      rounded corners=2.5pt, inner xsep=8pt, inner ysep=5pt, text width=8.6cm, anchor=north west
+    ] (rnode) at (0,0) {%
+      \raggedright
+      {\MonoFont\fontsize{7.0}{8.5}\selectfont\color{#1}\textbf{#2}} \quad
+      {\DisplayFont\fontsize{8.2}{9.8}\selectfont\color{InkNavy}#3}\\[1.5pt]
+      {\fontsize{7.6}{10.1}\selectfont\color{MutedSlate}#4}
+    };
+    \fill[#1] ([yshift=-1pt]rnode.north west) rectangle ([xshift=2.4pt,yshift=1pt]rnode.south west);
+  \end{tikzpicture}\par\vspace{4.5pt}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1 — ACT I: THE HUMAN EXPERIENCE
+% ==============================================================================
+\DrawPageOneScene
+
+\vspace*{2mm}
+\noindent\begin{minipage}[t]{9.6cm}
+  \raggedright
+  % Track & Event Badge
+  \begin{tikzpicture}
+    \node[draw=Crimson!45, fill=CrimsonSoft, rounded corners=4pt, inner xsep=8pt, inner ysep=3.5pt]
+      {\MonoFont\fontsize{7.2}{8.5}\selectfont\color{Crimson}\textbf{BETATHON 2026 \textbullet\ TRACK: FITNESS}};
+  \end{tikzpicture}
+  \par\vspace{8pt}
+
+  % Dimensional 3D Challenge Title
+  \TitleThreeD{BODY}{VERSE}
+  \par\vspace{3pt}
+  {\SerifFont\fontsize{13}{16}\selectfont\color{AntiqueGold}\textit{Your Life. Your Body. Your Digital Twin.}}
+  \par\vspace{7pt}
+
+  {\MonoFont\fontsize{7.5}{9.5}\selectfont\color{MutedSlate}
+    \textbf{\color{InkNavy}MON, DEC 7, 2026} \textbullet\ \textbf{\color{InkNavy}4TH FLOOR LAB} \textbullet\ \textbf{\color{Crimson}6-HOUR HACKATHON}
+  }
+  \par\vspace{10pt}
+
+  % Katana Accent Line
+  \noindent\begin{tikzpicture}
+    \draw[Crimson, line width=1.4pt] (0,0) -- (3.8cm,0);
+    \fill[AntiqueGold] (4.05cm,0) -- ++(1.8mm,1.2mm) -- ++(1.8mm,-1.2mm) -- ++(-1.8mm,-1.2mm) -- cycle;
+    \draw[AntiqueGold!80, line width=0.8pt] (4.55cm,0) -- (9.0cm,0);
+  \end{tikzpicture}
+  \par\vspace{10pt}
+
+  % Narrative Opening — THE HUMAN EXPERIENCE (The Problem)
+  {\MonoFont\fontsize{7.5}{9}\selectfont\color{Crimson}\textbf{01 // THE HUMAN EXPERIENCE}}\\[3pt]
+  {\DisplayFont\fontsize{14}{17}\selectfont\color{InkNavy}EVERY ACTION WRITES A STORY.}
+  \par\vspace{6pt}
+
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=BorderGrey, line width=0.6pt, fill=CardWhite, fill opacity=0.94, text opacity=1,
+      rounded corners=3.5pt, inner sep=9.5pt, text width=8.75cm, anchor=north west
+    ] (probbox) at (0,0) {%
+      \raggedright\fontsize{9.0}{13.4}\selectfont\color{InkNavy}
+      Every meal we consume, every step we run, every hour we sit behind a screen, every night of deep—or broken—sleep, and every burst of mental focus quietly leaves its mark on how our body functions and evolves.
+      \par\vspace{6pt}
+      Yet we experience our daily lives in fragments. We rarely see how our everyday activities, nutrition, rest, stress, and cognitive habits \textbf{collectively} shape our physical condition and overall well-being.
+      \par\vspace{6pt}
+      {\SerifFont\fontsize{9.1}{12.8}\selectfont\color{Crimson}\textit{To truly master our health, we must move beyond isolated numbers—and see how our daily life and our living body move together.}}
+    };
+    \fill[Crimson] ([yshift=-1pt]probbox.north west) rectangle ([xshift=3pt,yshift=1pt]probbox.south west);
+  \end{tikzpicture}
+  \par\vspace{12pt}
+
+  % Event Roadmap from Website Timeline
+  {\MonoFont\fontsize{7.5}{9}\selectfont\color{AntiqueGold}\textbf{02 // TOURNAMENT ROADMAP}}\\[3pt]
+  {\DisplayFont\fontsize{12.5}{15}\selectfont\color{InkNavy}THE 6-HOUR SHADOW BATTLE}
+  \par\vspace{6pt}
+
+  \RoadmapRow{Crimson}{09:00 AM -- 09:30 AM}{PROBLEM STATEMENT RELEASE}{Official problem statement uploaded \& arena briefing.}
+  \RoadmapRow{InkNavy}{09:30 AM}{HACKATHON BEGINS}{Teams start working. The 6-hour Shadow Battle is live.}
+  \RoadmapRow{AzureBlue}{12:00 PM}{FIRST MENTORING ROUND}{Key checkpoint for splitting teams into Pool A and Pool B.}
+  \RoadmapRow{AntiqueGold}{03:30 PM}{FIRST PHASE EVALUATION}{Each pool is evaluated; top 2 teams selected from each pool.}
+  \RoadmapRow{Crimson}{FINAL STAGE}{PRESENTATION \& CORONATION}{Top teams present to everyone, followed by Winner Announcement.}
+\end{minipage}
+
+\newpage
+
+% ==============================================================================
+% PAGE 2 — ACT II: BEYOND WHAT WE SEE
+% ==============================================================================
+\DrawPageTwoScene
+
+\vspace*{1mm}
+% Top Right Narrative Column (B. The Vision & C. The Expected Outcome)
+% Left 9.1cm reserved cleanly for the 3D Digital Twin figure + callout pills!
+\noindent\hspace*{9.1cm}\begin{minipage}[t]{9.2cm}
+  \raggedright
+  {\MonoFont\fontsize{7.5}{9}\selectfont\color{Crimson}\textbf{03 // BEYOND WHAT WE SEE}}\\[3pt]
+  \noindent\begin{tikzpicture}[baseline=(vfront.base)]
+    \node[anchor=west, inner sep=0pt, text=InkNavy!14] at (0.6mm,-0.6mm)
+      {\DisplayFont\fontsize{18}{21}\selectfont BEYOND THE SURFACE};
+    \node[anchor=west, inner sep=0pt] (vfront) at (0,0)
+      {\DisplayFont\fontsize{18}{21}\selectfont\color{InkNavy}BEYOND THE \color{Crimson}SURFACE};
+  \end{tikzpicture}
+  \par\vspace{8pt}
+
+  % B. THE VISION
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=BorderGrey, line width=0.6pt, fill=CardWhite, fill opacity=0.96, text opacity=1,
+      rounded corners=3.5pt, inner sep=10pt, text width=8.55cm, anchor=north west
+    ] (visbox) at (0,0) {%
+      \raggedright
+      {\MonoFont\fontsize{7.4}{9}\selectfont\color{AzureBlue}\textbf{THE VISION // LIVING DIGITAL TWIN}}\\[4pt]
+      \fontsize{9.0}{13.4}\selectfont\color{InkNavy}
+      The human body is far more than its external appearance. Beneath the surface, interconnected physiological systems—muscular, cardiovascular, respiratory, digestive, skeletal, and nervous—continuously respond to the way we live.
+      \par\vspace{5pt}
+      Imagine an intelligent \textbf{Human Digital Twin}: a living digital reflection of an individual that connects their everyday lifestyle, nutrition, physical exertion, recovery, and mental habits with the condition and evolution of their body.
+    };
+    \fill[AzureBlue] ([yshift=-1pt]visbox.north west) rectangle ([xshift=3pt,yshift=1pt]visbox.south west);
+  \end{tikzpicture}
+  \par\vspace{10pt}
+
+  % C. THE EXPECTED OUTCOME
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=BorderGrey, line width=0.6pt, fill=CardWhite, fill opacity=0.96, text opacity=1,
+      rounded corners=3.5pt, inner sep=10pt, text width=8.55cm, anchor=north west
+    ] (outbox) at (0,0) {%
+      \raggedright
+      {\MonoFont\fontsize{7.4}{9}\selectfont\color{Crimson}\textbf{THE EXPECTED OUTCOME // YOUR CHALLENGE}}\\[4pt]
+      \fontsize{9.0}{13.4}\selectfont\color{InkNavy}
+      Create an application that allows an individual to understand their body as a \textbf{dynamic, interconnected system}—illuminating how daily lifestyle decisions relate to both \textbf{internal physiological processes} and \textbf{external physical changes}.
+      \par\vspace{5pt}
+      Go beyond merely recording daily activities. Help people discover the living cause-and-effect between how they spend their day and how their body responds, adapts, and thrives over time.
+    };
+    \fill[Crimson] ([yshift=-1pt]outbox.north west) rectangle ([xshift=3pt,yshift=1pt]outbox.south west);
+  \end{tikzpicture}
+  \par\vspace{10pt}
+
+  % Conceptual Reminder Box (Unicode curly quotes)
+  \noindent\begin{tikzpicture}
+    \node[
+      draw=AntiqueGold!60, line width=0.6pt, fill=GoldSoft,
+      rounded corners=3pt, inner sep=8.5pt, text width=8.55cm, anchor=north west
+    ] (quotebox) at (0,0) {%
+      \raggedright\SerifFont\fontsize{9.0}{13.2}\selectfont\color{InkNavy}
+      \textit{“Don't build another fitness tracker. Build a system that explains the human body through the person's lifestyle.”}
+    };
+    \fill[AntiqueGold] ([yshift=-1pt]quotebox.north west) rectangle ([xshift=2.5pt,yshift=1pt]quotebox.south west);
+  \end{tikzpicture}
+\end{minipage}
+
+\vfill
+
+% Bottom Cinematic Closing Composition with Large Dojo Scroll Master
+\noindent\begin{tikzpicture}
+  \node[
+    draw=AntiqueGold!70, line width=0.8pt, fill=CardWhite, rounded corners=4pt,
+    inner sep=10pt, text width=17.5cm, minimum height=5.25cm, anchor=north west
+  ] (closing) at (0,0) {%
+    \begin{minipage}[c]{0.42\linewidth}
+      \centering
+      \includegraphics[height=4.95cm,keepaspectratio]{assets/battle-scroll-master.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.55\linewidth}
+      \raggedright
+      {\MonoFont\fontsize{7.5}{9}\selectfont\color{Crimson}\textbf{THE CHALLENGE IS YOURS TO SOLVE}}\par\vspace{5pt}
+      {\DisplayFont\fontsize{16.5}{21.5}\selectfont\color{InkNavy}REVEAL THE LIVING SYSTEM BEHIND EVERYDAY LIFE.\par}\vspace{7pt}
+      {\fontsize{9.0}{13.2}\selectfont\color{MutedSlate}
+        How you sense, interpret, model, and visualize the human digital twin is completely in your hands. Think boldly, design clearly, and bring the unseen story of the human body to life.
+      }\\[8pt]
+      {\MonoFont\fontsize{7.4}{9}\selectfont\color{AntiqueGold}\textbf{BETATHON 2026 \textbullet\ BODYVERSE \textbullet\ TRACK: FITNESS}}
+    \end{minipage}
+  };
+  \fill[Crimson] ([xshift=1pt]closing.north west) rectangle ([xshift=-1pt,yshift=-2.6pt]closing.north east);
+  \fill[AntiqueGold] ([xshift=1pt,yshift=2.2pt]closing.south west) rectangle ([xshift=-1pt]closing.south east);
+\end{tikzpicture}
+
+\end{document}

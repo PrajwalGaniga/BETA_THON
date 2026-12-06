@@ -33,7 +33,7 @@ const Preloader = ({ onComplete }) => {
       <video
         ref={videoRef}
         className={styles.cinematicVideo}
-        src="/alphathon.mp4" 
+        src="/betathon.mp4" 
         autoPlay
         muted
         playsInline // Crucial for iOS/Mobile to prevent fullscreen takeover

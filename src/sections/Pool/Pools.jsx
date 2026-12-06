@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, Swords } from 'lucide-react';
 import { DISPLAY_FLAGS } from '../../config/displayConfig';
+import { ALL_BETATHON_TEAMS } from '../../data/betathonTeams';
 import TeamScroll from '../../components/TeamScroll/TeamScroll';
 import styles from './Pools.module.css';
 
@@ -22,90 +23,9 @@ const CRIMSON_MOTES = [
 const Pools = () => {
   const [activePool, setActivePool] = useState('A');
 
-  // Test data using last year's alphathonteamlogo assets (hidden while DISPLAY_FLAGS.POOLS is false).
-  // Replace with actual BETATHON 2026 teams when ready.
   const poolData = {
-    A: [
-      {
-        id: 1,
-        name: 'Apex team',
-        dept: 'CSE',
-        members: ['Kushil bangera', 'Mazum', 'Tejas', 'Pramod'],
-        logo: '/alphathonteamlogo/apex.jpeg',
-      },
-      {
-        id: 3,
-        name: 'Code Crushers',
-        dept: 'CSD',
-        members: ['SHRAVYA', 'Jaswin', 'Jothsna', 'Poorvitha'],
-        logo: '/alphathonteamlogo/codeCrush.jpeg',
-      },
-      {
-        id: 4,
-        name: 'ByteCoders',
-        dept: 'CSD',
-        members: ['Sharanya', 'Spoorthi', 'Sharanya M', 'Rakshitha k'],
-        logo: '/alphathonteamlogo/ByteCoder.jpeg',
-      },
-      {
-        id: 5,
-        name: 'Sloutions',
-        dept: 'AIDS',
-        members: ['M.Prajwal', 'K Mohammed Mudassir', 'Hithesh', 'Dhyan'],
-        logo: '/alphathonteamlogo/sloution.jpeg',
-      },
-      {
-        id: 11,
-        name: 'Herolt - Spark',
-        dept: 'CSE',
-        members: ['Pavithra', 'Chithra', 'K M Khadar Shiyam', 'Kaup Mohammad Afreed'],
-        logo: '/alphathonteamlogo/herolt.jpeg',
-      },
-      {
-        id: 12,
-        name: 'Blinders',
-        dept: 'CSD',
-        members: ['Srujan S S', 'Sachin Gaonkar', 'Naman S', 'Shashank'],
-        logo: '/alphathonteamlogo/blinders.jpeg',
-      },
-    ],
-    B: [
-      {
-        id: 6,
-        name: 'Vibe Coders',
-        dept: 'ISE',
-        members: ['Nishan', 'Shriharsha', 'Rohit', 'Mukta Ramadas Bhat'],
-        logo: '/alphathonteamlogo/vibeCoder.jpeg',
-      },
-      {
-        id: 8,
-        name: 'DHAMAKA',
-        dept: 'CSE',
-        members: ['Abhishek Shrivastav', 'Manish G Suvarna', 'Dhanya M Kotian', 'KJ Harshini'],
-        logo: '/alphathonteamlogo/DHARA.png',
-      },
-      {
-        id: 9,
-        name: 'CODECRAZE',
-        dept: 'ISE',
-        members: ['Varshini', 'BS Rakshita', 'Harshini PK', 'Swathi'],
-        logo: '/alphathonteamlogo/codeCraze.jpeg',
-      },
-      {
-        id: 10,
-        name: 'Tech tirans',
-        dept: 'ISE',
-        members: ['Arpitha', 'Krithi', 'Muktha'],
-        logo: '/alphathonteamlogo/tech.jpeg',
-      },
-      {
-        id: 2,
-        name: 'CodeZilla',
-        dept: 'CSD',
-        members: ['Shrinidhi Anchan', 'Shishir R Kulal', 'Ajay U Bangera', 'C Jeevesh'],
-        logo: '/alphathonteamlogo/codezilla.png',
-      },
-    ],
+    A: ALL_BETATHON_TEAMS.filter((t) => t.pool === 'A'),
+    B: ALL_BETATHON_TEAMS.filter((t) => t.pool === 'B'),
   };
 
   const activeTeams = poolData[activePool];

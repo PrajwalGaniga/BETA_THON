@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import styles from './TeamScroll.module.css';
 
-const DEFAULT_LOGO = '/alphathonteamlogo/def-logo.jpg';
+const DEFAULT_LOGO = '/betathonteamlogo/default-team-logo.png';
 
 const TeamScroll = ({ team, pool = 'A', index = 0 }) => {
   const isPoolA = pool === 'A' || pool === 'poolA';

@@ -4,6 +4,7 @@ import styles from './App.module.css';
 import Hero from './components/Hero/Hero';
 import Mission from './sections/Mission/Mission';
 import Timeline from './sections/Timeline/Timeline';
+import AllTeams from './sections/AllTeams/AllTeams';
 import Pools from './sections/Pool/Pools';
 import Winners from './sections/Winners/Winners';
 
@@ -127,6 +128,7 @@ function App() {
       <Hero />
       <Mission />
       <Timeline />
+      <AllTeams />
       <Pools />
       <Winners />
     </main>

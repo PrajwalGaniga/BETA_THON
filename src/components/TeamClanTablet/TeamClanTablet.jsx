@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import styles from './TeamClanTablet.module.css';
 
-const DEFAULT_LOGO = '/alphathonteamlogo/def-logo.jpg';
+const DEFAULT_LOGO = '/betathonteamlogo/default-team-logo.png';
 
 const TeamClanTablet = ({ team, pool = 'A', index = 0 }) => {
   const isPoolA = pool === 'A' || pool === 'poolA';

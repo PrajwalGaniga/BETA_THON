@@ -6,7 +6,7 @@ import { DISPLAY_FLAGS } from '../../config/displayConfig';
 import TeamClanTablet from '../../components/TeamClanTablet/TeamClanTablet';
 import styles from './Winners.module.css';
 
-const DEFAULT_LOGO = '/alphathonteamlogo/def-logo.jpg';
+const DEFAULT_LOGO = '/betathonteamlogo/default-team-logo.png';
 
 const FUNNY_INTRO_WORDS = [
   'ALRIGHT',
@@ -115,38 +115,38 @@ const Winners = () => {
     };
   }, []);
 
-  // --- DATA (last year's alphathonteamlogo assets; hidden while TOP_4 / WINNERS are false) ---
+  // --- BETATHON 2026 FINALISTS & WINNERS (Pending Event Day Evaluation) ---
   const finalists = {
     poolA: [
       {
         id: 'a1',
-        name: 'Apex team',
-        dept: 'CSE',
-        members: ['Kushil bangera', 'Mazum', 'Tejas', 'Pramod'],
-        logo: '/alphathonteamlogo/apex.jpeg',
+        name: 'Pool A Finalist 01',
+        dept: 'TBD',
+        members: [],
+        logo: DEFAULT_LOGO,
       },
       {
         id: 'a2',
-        name: 'Sloutions',
-        dept: 'AIDS',
-        members: ['M.Prajwal', 'K Mohammed Mudassir', 'Hithesh', 'Dhyan'],
-        logo: '/alphathonteamlogo/sloution.jpeg',
+        name: 'Pool A Finalist 02',
+        dept: 'TBD',
+        members: [],
+        logo: DEFAULT_LOGO,
       },
     ],
     poolB: [
       {
         id: 'b1',
-        name: 'Vibe Coders',
-        dept: 'ISE',
-        members: ['Nishan', 'Shriharsha', 'Rohit', 'Mukta Ramadas Bhat'],
-        logo: '/alphathonteamlogo/vibeCoder.jpeg',
+        name: 'Pool B Finalist 01',
+        dept: 'TBD',
+        members: [],
+        logo: DEFAULT_LOGO,
       },
       {
         id: 'b2',
-        name: 'DHAMAKA',
-        dept: 'CSE',
-        members: ['Abhishek Shrivastav', 'Manish G Suvarna', 'Dhanya M Kotian', 'KJ Harshini'],
-        logo: '/alphathonteamlogo/DHARA.png',
+        name: 'Pool B Finalist 02',
+        dept: 'TBD',
+        members: [],
+        logo: DEFAULT_LOGO,
       },
     ],
   };
@@ -155,33 +155,33 @@ const Winners = () => {
   const winners = {
     third: [
       {
-        name: 'DHAMAKA',
-        score: 98,
-        logo: '/alphathonteamlogo/DHARA.png',
-        members: 'Abhishek Shrivastav, Manish G Suvarna, Dhanya M Kotian, KJ Harshini',
-        dept: 'CSE',
+        name: 'TBD',
+        score: 0,
+        logo: DEFAULT_LOGO,
+        members: '',
+        dept: 'TBD',
       },
       {
-        name: 'Apex team',
-        score: 85,
-        logo: '/alphathonteamlogo/apex.jpeg',
-        members: 'Kushil bangera, Mazum, Tejas, Pramod',
-        dept: 'CSE',
+        name: 'TBD',
+        score: 0,
+        logo: DEFAULT_LOGO,
+        members: '',
+        dept: 'TBD',
       },
     ],
     second: {
-      name: 'Vibe Coders',
-      score: 96,
-      logo: '/alphathonteamlogo/vibeCoder.jpeg',
-      members: 'Nishan, Shriharsha, Rohit, Mukta Ramadas Bhat',
-      dept: 'ISE',
+      name: 'TBD',
+      score: 0,
+      logo: DEFAULT_LOGO,
+      members: '',
+      dept: 'TBD',
     },
     first: {
-      name: 'Sloutions',
-      score: 89,
-      logo: '/alphathonteamlogo/sloution.jpeg',
-      members: 'M.Prajwal, K Mohammed Mudassir, Hithesh, Dhyan',
-      dept: 'AIDS',
+      name: 'TBD',
+      score: 0,
+      logo: DEFAULT_LOGO,
+      members: '',
+      dept: 'TBD',
     },
   };
 

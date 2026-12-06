@@ -32,7 +32,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Code Busters',
     dept: 'CSE',
     members: ['Preethesh Gowda', 'Sanika', 'Nouhan Abdul Rasik', 'Dishant'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/code-busters.png',
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'AeroNova',
     dept: 'AERO',
     members: ['Sameeksha.M.R.', 'Sinchana', 'Mahesh.R.', 'K.Likhitha'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/team-aeronova.png',
   },
   {
     id: 7,
@@ -72,7 +72,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Zero Logic',
     dept: 'MCA',
     members: ['Chaitanya Bandekar', 'Tanisha kumtekar', 'Manasa patgar', 'Anurag gaonkar'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/zerologic.png',
   },
   {
     id: 10,
@@ -136,7 +136,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Team Innovexa',
     dept: 'AIML',
     members: ['Chandana Subray Naik', 'Shreelaxmi Benni', 'Medisetty Mamatha Durga', 'Chaitra S K'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/team-innovexa.png',
   },
   {
     id: 18,
@@ -144,7 +144,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'AVENGERS',
     dept: 'MCA',
     members: ['GANAVI K B', 'K POOJA', 'SOWJANYA', 'VAISHAKHA'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/team avengers.png',
   },
   {
     id: 19,
@@ -160,7 +160,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'TEAM KALI',
     dept: 'CSE',
     members: ['Namruth D H', 'Rahul', 'Vikas Gani', 'Priyanka VR'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/team-kali.png',
   },
   {
     id: 21,
@@ -168,7 +168,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Tech Titans',
     dept: 'CSE',
     members: ['H. Sreelakha', 'Megha', 'Pooja Nayak', 'Manasa'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/team-titans.png',
   },
   {
     id: 22,

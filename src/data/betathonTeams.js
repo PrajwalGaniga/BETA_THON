@@ -125,7 +125,7 @@ export const ALL_BETATHON_TEAMS = [
   {
     id: 16,
     pool: 'A',
-    name: 'Mca1',
+    name: 'CodeSquad',
     dept: 'MCA',
     members: ['Ayshath Rahila', 'Rashmitha G', 'Diya', 'Keerthana'],
     logo: DEFAULT_TEAM_LOGO,

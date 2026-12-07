@@ -54,12 +54,11 @@ export const normalizePoolKey = (pool = 'A') => {
   return POOL_META[raw] ? raw : 'A';
 };
 
-// All 43 registered BETATHON 2026 teams from Copy of Event Registration (Responses).xlsx
-// Placeholder split across 4 pools (A: 11, B: 11, C: 11, D: 10) until final 12:00 PM checkpoint.
+// All 44 BETATHON 2026 teams equally split across 4 pools (11 squads per pool: A=11, B=11, C=11, D=11).
 export const ALL_BETATHON_TEAMS = [
   {
     id: 1,
-    pool: 'A',
+    pool: 'B',
     name: 'Dynamo',
     dept: 'CSE',
     members: ['Vinuta Yadav Moger', 'Nayana Devappa Naik', 'Deekshita Narayan Devadiga', 'Lasya Manjunath Moger'],
@@ -67,7 +66,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 2,
-    pool: 'A',
+    pool: 'B',
     name: 'Aero invictus',
     dept: 'AERO',
     members: ['Thanush K A', 'Yashas', 'Guru Prasad', 'Thejas'],
@@ -91,7 +90,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 5,
-    pool: 'A',
+    pool: 'B',
     name: 'Nothing',
     dept: 'CSE',
     members: ['Murari', 'Tanush Balchandra Naik', 'Vishwas'],
@@ -107,7 +106,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 7,
-    pool: 'A',
+    pool: 'B',
     name: 'Super Nova',
     dept: 'AIML',
     members: ['Mohith', 'Hrithik G V', 'Dhanish Rai', 'Nishanth'],
@@ -115,7 +114,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 8,
-    pool: 'A',
+    pool: 'D',
     name: '404:Team Not Found',
     dept: 'CSE',
     members: ['Manvitha D M', 'Aparna.B', 'Bhavan Shridhar Naik', 'Krishnapriya D'],
@@ -123,7 +122,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 9,
-    pool: 'A',
+    pool: 'B',
     name: 'Zero Logic',
     dept: 'MCA',
     members: ['Chaitanya Bandekar', 'Tanisha kumtekar', 'Manasa patgar', 'Anurag gaonkar'],
@@ -131,7 +130,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 10,
-    pool: 'A',
+    pool: 'D',
     name: 'EC hackers',
     dept: 'ECE',
     members: ['Jithesh KS', 'Muhammad afnan k', 'Deshith kg', 'Mohammad numan'],
@@ -155,7 +154,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 13,
-    pool: 'B',
+    pool: 'D',
     name: 'InfinityX',
     dept: 'MCA',
     members: ['Victoria Fernandes', 'Hithesh Raj', 'Thanvi N.D', 'Supreeth R Devadiga'],
@@ -163,7 +162,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 14,
-    pool: 'B',
+    pool: 'D',
     name: 'TeachNova',
     dept: 'MCA',
     members: ['Anush', 'Mithali', 'Nithin', 'ShriNidhi'],
@@ -171,7 +170,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 15,
-    pool: 'B',
+    pool: 'C',
     name: 'Tech nova',
     dept: 'MCA',
     members: ['Charitha kulal', 'Chinthana A', 'Srujesh kumar u', 'Yashwith R'],
@@ -187,7 +186,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 17,
-    pool: 'B',
+    pool: 'C',
     name: 'Team Innovexa',
     dept: 'AIML',
     members: ['Chandana Subray Naik', 'Shreelaxmi Benni', 'Medisetty Mamatha Durga', 'Chaitra S K'],
@@ -195,7 +194,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 18,
-    pool: 'B',
+    pool: 'A',
     name: 'AVENGERS',
     dept: 'MCA',
     members: ['GANAVI K B', 'K POOJA', 'SOWJANYA', 'VAISHAKHA'],
@@ -203,7 +202,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 19,
-    pool: 'B',
+    pool: 'C',
     name: 'SHADOWSYNC',
     dept: 'CSE',
     members: ['Nisha Gustin Rodrigues', 'Saiksha Saikant Tamse', 'Sneha Jogalekar', 'Sejal Mahesh Naik'],
@@ -211,7 +210,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 20,
-    pool: 'B',
+    pool: 'A',
     name: 'TEAM KALI',
     dept: 'CSE',
     members: ['Namruth D H', 'Rahul', 'Vikas Gani', 'Priyanka VR'],
@@ -219,7 +218,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 21,
-    pool: 'B',
+    pool: 'D',
     name: 'Tech Titans',
     dept: 'CSE',
     members: ['H. Sreelakha', 'Megha', 'Pooja Nayak', 'Manasa'],
@@ -243,7 +242,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 24,
-    pool: 'C',
+    pool: 'A',
     name: 'ByteBuds',
     dept: 'CSD',
     members: ['Vinuta Krishna Devadiga', 'Soumya S T', 'Sameeksha', 'Samiha Fathima'],
@@ -251,7 +250,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 25,
-    pool: 'C',
+    pool: 'D',
     name: 'Byteforce',
     dept: 'MCA',
     members: ['Sanjay m shetty', 'Varun', 'Raghavendra', 'Manvith'],
@@ -259,7 +258,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 26,
-    pool: 'C',
+    pool: 'D',
     name: 'V4',
     dept: 'CSE',
     members: ['Raksha S', 'Pratibha', 'Shreya Naik', 'Sweety Sarang'],
@@ -275,7 +274,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 28,
-    pool: 'C',
+    pool: 'A',
     name: 'Pack Man',
     dept: 'CSE',
     members: ['Mouna Bhat', 'Fathima', 'Dhanusha Anand Naik'],
@@ -283,7 +282,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 29,
-    pool: 'C',
+    pool: 'A',
     name: 'Nexus-alpha',
     dept: 'CSBS & AIDS',
     members: ['Karthik', 'Chirag', 'Sampath ks'],
@@ -291,7 +290,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 30,
-    pool: 'C',
+    pool: 'D',
     name: 'Avenour',
     dept: 'AIML',
     members: ['Lohith B', 'Koushik KS', 'Dhanush M', 'Prabhava'],
@@ -299,7 +298,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 31,
-    pool: 'C',
+    pool: 'D',
     name: 'Team aryan',
     dept: 'AUTO',
     members: ['Shreeraj A R', 'Mohammad arsh', 'Yan boopanna', 'Darshan'],
@@ -307,7 +306,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 32,
-    pool: 'C',
+    pool: 'D',
     name: 'Techbots',
     dept: 'ECE',
     members: ['Padmashree', 'Disha', 'Pooja', 'Adithi'],
@@ -315,7 +314,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 33,
-    pool: 'C',
+    pool: 'D',
     name: 'Cheeky Bits',
     dept: 'ISE & CSD',
     members: ['Nithish', 'Keerthikumar', 'Nishanth Poojary', 'N shashank'],
@@ -323,7 +322,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 34,
-    pool: 'D',
+    pool: 'C',
     name: 'Anti Gravity',
     dept: 'ISE & CSD',
     members: ['Vaishnavi shetty', 'Varsha', 'Pratheeksha', 'Samanvi'],
@@ -331,7 +330,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 35,
-    pool: 'D',
+    pool: 'C',
     name: 'Neelakanta',
     dept: 'ISE & AERO',
     members: ['Souraw R Shetty', 'Santhosh Achari', 'Karthik Naik', 'Pavan Vasanth patgar'],
@@ -339,7 +338,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 36,
-    pool: 'D',
+    pool: 'C',
     name: 'Team Demo',
     dept: 'AIML',
     members: ['Dhanyashree B V', 'Madhu T', 'Inchara', 'Harshavardhan Patil'],
@@ -347,7 +346,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 37,
-    pool: 'D',
+    pool: 'A',
     name: 'Error Coders',
     dept: 'CSE',
     members: ['Chethan BK', 'Mokshith', 'Mohith', 'Jagapreeth'],
@@ -355,7 +354,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 38,
-    pool: 'D',
+    pool: 'C',
     name: 'Complex',
     dept: 'AIML, CSBS & CSD',
     members: ['Akash K S', 'Daksin P V', 'Sandesh T', 'Niketan'],
@@ -363,7 +362,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 39,
-    pool: 'D',
+    pool: 'B',
     name: 'Team Matrix',
     dept: 'ISE',
     members: ['Bhargav', 'Vikranath', 'Vijet'],
@@ -371,7 +370,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 40,
-    pool: 'D',
+    pool: 'B',
     name: 'Team ignite',
     dept: 'CSD',
     members: ['Agneya', 'Manish', 'Vandhana', 'Safa'],
@@ -379,7 +378,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 41,
-    pool: 'D',
+    pool: 'C',
     name: 'Nexora',
     dept: 'ISE & CSD',
     members: ['Shravya', 'Vaishnavi Naik', 'Krishna', 'Aravinda'],
@@ -387,7 +386,7 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 42,
-    pool: 'D',
+    pool: 'B',
     name: 'Tech hunt',
     dept: 'AIML',
     members: ['Meghna kotian', 'Varshitha', 'Varsha N', 'Navya'],
@@ -395,10 +394,18 @@ export const ALL_BETATHON_TEAMS = [
   },
   {
     id: 43,
-    pool: 'D',
+    pool: 'A',
     name: 'Brocode',
     dept: 'CSD, ISE & AIDS',
     members: ['Vaibhav', 'Darshan', 'Yatish', 'Prakash'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 44,
+    pool: 'C',
+    name: 'Restart',
+    dept: 'BETATHON',
+    members: [],
     logo: DEFAULT_TEAM_LOGO,
   },
 ];

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Activity, Users, ShieldCheck, Lock, X, Sparkles } from 'lucide-react';
+import { Activity, Users, Lock, X, Sparkles } from 'lucide-react';
 import { DISPLAY_FLAGS } from '../../config/displayConfig';
+import { POOL_KEYS, POOL_META } from '../../data/betathonTeams';
 import TeamClanTablet from '../../components/TeamClanTablet/TeamClanTablet';
 import styles from './Winners.module.css';
 
@@ -115,40 +116,43 @@ const Winners = () => {
     };
   }, []);
 
-  // --- BETATHON 2026 FINALISTS & WINNERS (Pending Event Day Evaluation) ---
+  // --- BETATHON 2026 FINALISTS (Top 1 from each of Pools A, B, C, D) & WINNERS ---
   const finalists = {
-    poolA: [
-      {
-        id: 'a1',
-        name: 'Pool A Finalist 01',
-        dept: 'TBD',
-        members: [],
-        logo: DEFAULT_LOGO,
-      },
-      {
-        id: 'a2',
-        name: 'Pool A Finalist 02',
-        dept: 'TBD',
-        members: [],
-        logo: DEFAULT_LOGO,
-      },
-    ],
-    poolB: [
-      {
-        id: 'b1',
-        name: 'Pool B Finalist 01',
-        dept: 'TBD',
-        members: [],
-        logo: DEFAULT_LOGO,
-      },
-      {
-        id: 'b2',
-        name: 'Pool B Finalist 02',
-        dept: 'TBD',
-        members: [],
-        logo: DEFAULT_LOGO,
-      },
-    ],
+    A: {
+      id: 'a1',
+      name: 'Pool A Champion',
+      dept: 'TBD',
+      members: [],
+      logo: DEFAULT_LOGO,
+    },
+    B: {
+      id: 'b1',
+      name: 'Pool B Champion',
+      dept: 'TBD',
+      members: [],
+      logo: DEFAULT_LOGO,
+    },
+    C: {
+      id: 'c1',
+      name: 'Pool C Champion',
+      dept: 'TBD',
+      members: [],
+      logo: DEFAULT_LOGO,
+    },
+    D: {
+      id: 'd1',
+      name: 'Pool D Champion',
+      dept: 'TBD',
+      members: [],
+      logo: DEFAULT_LOGO,
+    },
+  };
+
+  const finalistPoolStyles = {
+    A: { stage: styles.duoStageBlue, aura: styles.duoAuraBlue, header: styles.poolHeaderBlue },
+    B: { stage: styles.duoStageRed, aura: styles.duoAuraRed, header: styles.poolHeaderRed },
+    C: { stage: styles.duoStageYellow, aura: styles.duoAuraYellow, header: styles.poolHeaderYellow },
+    D: { stage: styles.duoStageGreen, aura: styles.duoAuraGreen, header: styles.poolHeaderGreen },
   };
 
   // Reveal order: 3rd Place (2 teams) -> simultaneous 2nd Place (Runner-Up) & 1st Place (Champion)
@@ -284,65 +288,45 @@ const Winners = () => {
           <StaggeredTitle text="THE ELITE FINALISTS" />
           <p className={styles.subText}>
             {REVEAL_TOP_4
-              ? 'The top 2 teams from each pool.'
+              ? 'The top 1 champion advancing from each of the 4 pools.'
               : 'Pending Event Day • Jury Decryption Unlocks Mon, Dec 7, 2026'}
           </p>
         </div>
 
         <div className={styles.poolSplit}>
-          <div className={styles.poolColumn}>
-            <div className={`${styles.duoStage} ${styles.duoStageBlue}`}>
-              <div className={styles.duoAuraBlue} aria-hidden="true" />
-              <motion.img
-                src="/pool-blue-duo.png"
-                alt="Pool A Azure Ninja Duo"
-                className={styles.duoImg}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                animate={{ y: [-4, 4, -4] }}
-                transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </div>
-            <div className={`${styles.poolHeader} ${styles.poolHeaderBlue}`}>
-              <Users size={18} /> POOL A CHAMPIONS
-            </div>
-            <div className={styles.cardStack}>
-              {finalists.poolA.map((team, i) => (
-                <FinalistCard key={team.id} team={team} pool="A" isRevealed={REVEAL_TOP_4} delay={i * 0.1} />
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.vsDivider}>
-            <div className={styles.line}></div>
-            <span className={styles.vsText}>VS</span>
-            <div className={styles.line}></div>
-          </div>
-
-          <div className={styles.poolColumn}>
-            <div className={`${styles.duoStage} ${styles.duoStageRed}`}>
-              <div className={styles.duoAuraRed} aria-hidden="true" />
-              <motion.img
-                src="/pool-red-duo.png"
-                alt="Pool B Crimson Ninja Duo"
-                className={styles.duoImg}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                animate={{ y: [4, -4, 4] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </div>
-            <div className={`${styles.poolHeader} ${styles.poolHeaderRed}`}>
-              <ShieldCheck size={18} /> POOL B CHAMPIONS
-            </div>
-            <div className={styles.cardStack}>
-              {finalists.poolB.map((team, i) => (
-                <FinalistCard key={team.id} team={team} pool="B" isRevealed={REVEAL_TOP_4} delay={0.2 + i * 0.1} />
-              ))}
-            </div>
-          </div>
+          {POOL_KEYS.map((key, idx) => {
+            const meta = POOL_META[key];
+            const theme = finalistPoolStyles[key];
+            const team = finalists[key];
+            return (
+              <div key={key} className={styles.poolColumn}>
+                <div className={`${styles.duoStage} ${theme.stage}`}>
+                  <div className={theme.aura} aria-hidden="true" />
+                  <motion.img
+                    src={meta.image}
+                    alt={meta.imageAlt}
+                    className={styles.duoImg}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    animate={{ y: idx % 2 === 0 ? [-4, 4, -4] : [4, -4, 4] }}
+                    transition={{ duration: 4.5 + idx * 0.15, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+                </div>
+                <div className={`${styles.poolHeader} ${theme.header}`}>
+                  <Users size={16} /> {meta.label} CHAMPION
+                </div>
+                <div className={styles.cardStack}>
+                  <FinalistCard
+                    team={team}
+                    pool={key}
+                    isRevealed={REVEAL_TOP_4}
+                    delay={idx * 0.1}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

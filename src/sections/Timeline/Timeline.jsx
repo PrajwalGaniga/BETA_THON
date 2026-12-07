@@ -27,14 +27,14 @@ const SCHEDULE_STAGES = [
     stage: '03',
     time: '12:00 PM',
     title: 'FIRST MENTORING ROUND',
-    desc: 'Key checkpoint for splitting teams into Pool A and Pool B.',
+    desc: 'Key checkpoint for splitting teams into Pools A, B, C, and D.',
     icon: Code,
   },
   {
     stage: '04',
     time: '03:30 PM',
     title: 'FIRST PHASE EVALUATION',
-    desc: 'Each pool is evaluated; top 2 teams selected from each pool.',
+    desc: 'Each pool is evaluated; top 1 winner from each pool advances to the Finals.',
     icon: Gavel,
   },
   {

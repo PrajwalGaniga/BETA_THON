@@ -1,18 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { normalizePoolKey } from '../../data/betathonTeams';
 import styles from './TeamClanTablet.module.css';
 
 const DEFAULT_LOGO = '/betathonteamlogo/default-team-logo.png';
 
+const POOL_CLASS_MAP = {
+  A: styles.poolA,
+  B: styles.poolB,
+  C: styles.poolC,
+  D: styles.poolD,
+};
+
 const TeamClanTablet = ({ team, pool = 'A', index = 0 }) => {
-  const isPoolA = pool === 'A' || pool === 'poolA';
+  const poolKey = normalizePoolKey(pool);
+  const poolClass = POOL_CLASS_MAP[poolKey] || styles.poolA;
   const membersText = Array.isArray(team.members)
     ? team.members.join(', ')
     : team.members || '';
 
   return (
     <motion.article
-      className={`${styles.tabletWrapper} ${isPoolA ? styles.poolA : styles.poolB}`}
+      className={`${styles.tabletWrapper} ${poolClass}`}
       initial={{ opacity: 0, y: 26, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}

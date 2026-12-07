@@ -1,19 +1,28 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
+import { normalizePoolKey } from '../../data/betathonTeams';
 import styles from './TeamScroll.module.css';
 
 const DEFAULT_LOGO = '/betathonteamlogo/default-team-logo.png';
 
+const POOL_CLASS_MAP = {
+  A: styles.poolA,
+  B: styles.poolB,
+  C: styles.poolC,
+  D: styles.poolD,
+};
+
 const TeamScroll = ({ team, pool = 'A', index = 0 }) => {
-  const isPoolA = pool === 'A' || pool === 'poolA';
+  const poolKey = normalizePoolKey(pool);
+  const poolClass = POOL_CLASS_MAP[poolKey] || styles.poolA;
   const membersText = Array.isArray(team.members)
     ? team.members.join(', ')
     : team.members || '';
 
   return (
     <motion.article
-      className={`${styles.scrollFrame} ${isPoolA ? styles.poolA : styles.poolB}`}
+      className={`${styles.scrollFrame} ${poolClass}`}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}

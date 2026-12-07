@@ -12,8 +12,10 @@ const CRITICAL_IMAGES = [
   '/shadow-hero-bg.jpg',
   '/shadow-ninja-3d.png',
   '/shuriken.png',
-  '/pool-blue-duo.png',
-  '/pool-red-duo.png',
+  '/pool-azure-ninja.png',
+  '/pool-crimson-ninja.png',
+  '/pool-yellow-ninja.png',
+  '/pool-green-ninja.png',
   '/battle-scroll-master.png',
   '/winners-squad.png',
 ];

@@ -1,6 +1,6 @@
 export const DEFAULT_TEAM_LOGO = '/betathonteamlogo/default-team-logo.png';
 
-// All 31 registered BETATHON 2026 teams from Event Registration (Responses).xlsx
+// All 43 registered BETATHON 2026 teams from Copy of Event Registration (Responses).xlsx
 export const ALL_BETATHON_TEAMS = [
   {
     id: 1,
@@ -192,7 +192,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'ByteBuds',
     dept: 'CSD',
     members: ['Vinuta Krishna Devadiga', 'Soumya S T', 'Sameeksha', 'Samiha Fathima'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/bytebuds.png',
   },
   {
     id: 25,
@@ -240,7 +240,7 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Avenour',
     dept: 'AIML',
     members: ['Lohith B', 'Koushik KS', 'Dhanush M', 'Prabhava'],
-    logo: DEFAULT_TEAM_LOGO,
+    logo: '/betathonteamlogo/avenour.png',
   },
   {
     id: 31,
@@ -248,6 +248,102 @@ export const ALL_BETATHON_TEAMS = [
     name: 'Team aryan',
     dept: 'AUTO',
     members: ['Shreeraj A R', 'Mohammad arsh', 'Yan boopanna', 'Darshan'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 32,
+    pool: 'A',
+    name: 'Techbots',
+    dept: 'ECE',
+    members: ['Padmashree', 'Disha', 'Pooja', 'Adithi'],
+    logo: '/betathonteamlogo/tech-bots.png',
+  },
+  {
+    id: 33,
+    pool: 'A',
+    name: 'Cheeky Bits',
+    dept: 'ISE & CSD',
+    members: ['Nithish', 'Keerthikumar', 'Nishanth Poojary', 'N shashank'],
+    logo: '/betathonteamlogo/image.png',
+  },
+  {
+    id: 34,
+    pool: 'A',
+    name: 'Anti Gravity',
+    dept: 'ISE & CSD',
+    members: ['Vaishnavi shetty', 'Varsha', 'Pratheeksha', 'Samanvi'],
+    logo: '/betathonteamlogo/antigravity.png',
+  },
+  {
+    id: 35,
+    pool: 'A',
+    name: 'Neelakanta',
+    dept: 'ISE & AERO',
+    members: ['Souraw R Shetty', 'Santhosh Achari', 'Karthik Naik', 'Pavan Vasanth patgar'],
+    logo: '/betathonteamlogo/neelakanta.png',
+  },
+  {
+    id: 36,
+    pool: 'A',
+    name: 'Team Demo',
+    dept: 'AIML',
+    members: ['Dhanyashree B V', 'Madhu T', 'Inchara', 'Harshavardhan Patil'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 37,
+    pool: 'A',
+    name: 'Error Coders',
+    dept: 'CSE',
+    members: ['Chethan BK', 'Mokshith', 'Mohith', 'Jagapreeth'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 38,
+    pool: 'B',
+    name: 'Complex',
+    dept: 'AIML, CSBS & CSD',
+    members: ['Akash K S', 'Daksin P V', 'Sandesh T', 'Niketan'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 39,
+    pool: 'B',
+    name: 'Team Matrix',
+    dept: 'ISE',
+    members: ['Bhargav', 'Vikranath', 'Vijet'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 40,
+    pool: 'B',
+    name: 'Team ignite',
+    dept: 'CSD',
+    members: ['Agneya', 'Manish', 'Vandhana', 'Safa'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 41,
+    pool: 'B',
+    name: 'Nexora',
+    dept: 'ISE & CSD',
+    members: ['Shravya', 'Vaishnavi Naik', 'Krishna', 'Aravinda'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 42,
+    pool: 'B',
+    name: 'Tech hunt',
+    dept: 'AIML',
+    members: ['Meghna kotian', 'Varshitha', 'Varsha N', 'Navya'],
+    logo: DEFAULT_TEAM_LOGO,
+  },
+  {
+    id: 43,
+    pool: 'B',
+    name: 'Brocode',
+    dept: 'CSD, ISE & AIDS',
+    members: ['Vaibhav', 'Darshan', 'Yatish', 'Prakash'],
     logo: DEFAULT_TEAM_LOGO,
   },
 ];

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Activity, Users, Lock, X, Sparkles } from 'lucide-react';
 import { DISPLAY_FLAGS } from '../../config/displayConfig';
-import { POOL_KEYS, POOL_META } from '../../data/betathonTeams';
+import { ALL_BETATHON_TEAMS, POOL_KEYS, POOL_META } from '../../data/betathonTeams';
 import TeamClanTablet from '../../components/TeamClanTablet/TeamClanTablet';
 import styles from './Winners.module.css';
 
@@ -117,35 +117,20 @@ const Winners = () => {
   }, []);
 
   // --- BETATHON 2026 FINALISTS (Top 1 from each of Pools A, B, C, D) & WINNERS ---
+  const findTeam = (id, fallbackName) =>
+    ALL_BETATHON_TEAMS.find((t) => t.id === id) || {
+      id: `fallback-${id}`,
+      name: fallbackName,
+      dept: 'TBD',
+      members: [],
+      logo: DEFAULT_LOGO,
+    };
+
   const finalists = {
-    A: {
-      id: 'a1',
-      name: 'Pool A Champion',
-      dept: 'TBD',
-      members: [],
-      logo: DEFAULT_LOGO,
-    },
-    B: {
-      id: 'b1',
-      name: 'Pool B Champion',
-      dept: 'TBD',
-      members: [],
-      logo: DEFAULT_LOGO,
-    },
-    C: {
-      id: 'c1',
-      name: 'Pool C Champion',
-      dept: 'TBD',
-      members: [],
-      logo: DEFAULT_LOGO,
-    },
-    D: {
-      id: 'd1',
-      name: 'Pool D Champion',
-      dept: 'TBD',
-      members: [],
-      logo: DEFAULT_LOGO,
-    },
+    A: findTeam(29, 'Nexus-alpha'),
+    B: findTeam(9, 'Zero Logic'),
+    C: findTeam(34, 'Anti Gravity'),
+    D: findTeam(32, 'Techbots'),
   };
 
   const finalistPoolStyles = {

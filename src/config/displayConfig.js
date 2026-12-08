@@ -5,5 +5,5 @@ export const DISPLAY_FLAGS = {
   PROBLEM_STATEMENT: true, // true -> plays Shuriken unseal motion graphic & shows Problem Statement
   POOLS: true,             // true -> reveals Pools A, B, C & D teams (logo, name, members)
   TOP_4: true,              // true -> decrypts Top 4 finalists (1 winner per pool) in Winners section
-  WINNERS: false,           // true -> unlocks Podium & Grand Showdown in Winners section
+  WINNERS: true,            // true -> unlocks Podium & Grand Showdown in Winners section
 };

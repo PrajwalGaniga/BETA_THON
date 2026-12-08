@@ -141,37 +141,24 @@ const Winners = () => {
   };
 
   // Reveal order: 3rd Place (2 teams) -> simultaneous 2nd Place (Runner-Up) & 1st Place (Champion)
+  const formatWinner = (id, fallbackName, score) => {
+    const team = findTeam(id, fallbackName);
+    return {
+      name: team.name,
+      score,
+      logo: team.logo || DEFAULT_LOGO,
+      members: Array.isArray(team.members) ? team.members.join(', ') : team.members || '',
+      dept: team.dept || 'TBD',
+    };
+  };
+
   const winners = {
     third: [
-      {
-        name: 'TBD',
-        score: 0,
-        logo: DEFAULT_LOGO,
-        members: '',
-        dept: 'TBD',
-      },
-      {
-        name: 'TBD',
-        score: 0,
-        logo: DEFAULT_LOGO,
-        members: '',
-        dept: 'TBD',
-      },
+      formatWinner(34, 'Anti Gravity', 73),
+      formatWinner(9, 'Zero Logic', 68),
     ],
-    second: {
-      name: 'TBD',
-      score: 0,
-      logo: DEFAULT_LOGO,
-      members: '',
-      dept: 'TBD',
-    },
-    first: {
-      name: 'TBD',
-      score: 0,
-      logo: DEFAULT_LOGO,
-      members: '',
-      dept: 'TBD',
-    },
+    second: formatWinner(32, 'Techbots', 78),
+    first: formatWinner(29, 'Nexus-alpha', 88),
   };
 
   const triggerEpicConfetti = () => {
